@@ -1,0 +1,246 @@
+---
+title: "解析函数"
+subtitle: "Derivative as Rotation"
+order: 3
+slug: "analytic-functions"
+lede: "复导数不是两个偏导数的表，而是局部旋转 + 缩放。Cauchy–Riemann 方程把这件事写成代数条件。"
+status: "published"
+objectives:
+  - "理解复导数的定义与几何意义"
+  - "掌握 Cauchy–Riemann 方程及其与解析性的关系"
+  - "知道解析函数的实部/虚部都是调和函数"
+  - "能用 CR 方程判断函数是否解析"
+prerequisites:
+  - "第 2 单元：复变函数与映射"
+  - "偏导数与多元微分"
+labs:
+  - "derivative-magnifier"
+  - "cr-equations"
+updated: "2026-11-28"
+---
+
+import Definition from "../../components/content/Definition.astro";
+import Theorem from "../../components/content/Theorem.astro";
+import Proof from "../../components/content/Proof.astro";
+import Example from "../../components/content/Example.astro";
+import Insight from "../../components/content/Insight.astro";
+import DerivativeMagnifier from "../../components/labs/DerivativeMagnifier.tsx";
+import CRLab from "../../components/labs/CRLab.tsx";
+import { withBase } from "../../lib/paths";
+
+第 2 单元里，我们看到解析函数在局部像“旋转 + 缩放”。这一单元把这句话变成严格定义：复导数存在，意味着差商从所有方向逼近同一个复数；这个要求会强迫实部与虚部满足 Cauchy–Riemann 方程。
+
+一句话总结：**复可导 = 实可微 + Cauchy–Riemann。** 但“实可微”不是“偏导数存在”，而是要求一个真正的线性近似。
+
+## 3.1 复导数
+
+<Definition title="复导数" english="complex derivative">
+设 $f$ 在 $z_0$ 的某个邻域内有定义。若极限
+
+$$
+f'(z_0)=\lim_{h\to0}\frac{f(z_0+h)-f(z_0)}{h}
+$$
+
+存在（$h$ 是复数，$h\ne0$），则称 $f$ 在 $z_0$ 复可导，$f'(z_0)$ 为导数。
+</Definition>
+
+和实导数最大的区别是：$h$ 可以从**任何复数方向**趋于 0。沿实轴、沿虚轴、沿螺旋线，差商都必须趋向同一个值。
+
+<Example title="例 3.1" level="基础">
+用定义求 $f(z)=z^2$ 的导数。
+
+**解：**
+
+$$
+\frac{(z+h)^2-z^2}{h}=\frac{2zh+h^2}{h}=2z+h\to2z.
+$$
+
+所以 $f'(z)=2z$。这个计算和实函数一样，但极限要求对所有复方向成立。
+</Example>
+
+## 3.2 解析函数
+
+<Definition title="解析函数" english="analytic function">
+若 $f$ 在 $z_0$ 的某个邻域内每一点都复可导，则称 $f$ 在 $z_0$ 解析。若 $f$ 在区域 $D$ 内每一点解析，则称 $f$ 在 $D$ 内解析。整个复平面上解析的函数称为整函数。
+</Definition>
+
+注意“邻域”二字。$f$ 只在一点复可导，不叫解析；它必须在一个小圆盘里都可导。$|z|^2$ 在 $0$ 点可导，但在任何邻域内都不解析。
+
+<Insight title="全纯与解析">
+很多教材把“全纯”（holomorphic）与“解析”（analytic）当同义词。严格说，解析还可以指“局部能展开成幂级数”；复分析的一个深刻定理告诉我们：在开集上，复可导与局部幂级数展开等价。本书不区分这两个词。
+</Insight>
+
+## 3.3 Cauchy–Riemann 方程
+
+设 $f=u+iv$，$z=x+iy$。如果 $f$ 在 $z_0$ 复可导，那么沿实轴和虚轴逼近的差商必须相等。这会给出：
+
+<Theorem title="Cauchy–Riemann 方程">
+设 $f=u+iv$ 在 $z_0=x_0+iy_0$ 的邻域内实可微。则 $f$ 在 $z_0$ 复可导，当且仅当
+
+$$
+u_x=v_y,\qquad u_y=-v_x
+$$
+
+在 $z_0$ 成立。此时
+
+$$
+f'(z_0)=u_x(z_0)+iv_x(z_0)=v_y(z_0)-iu_y(z_0).
+$$
+</Theorem>
+
+<Proof title="证明">
+**必要性。** 若 $f'(z_0)$ 存在，沿实方向 $h\to0$：
+
+$$
+f'(z_0)=u_x+iv_x.
+$$
+
+沿虚方向 $h=it$，$t\to0$：
+
+$$
+f'(z_0)=\frac{u_y i+v_y i}{i}=v_y-iu_y.
+$$
+
+两式相等，比较实部/虚部得 $u_x=v_y$，$v_x=-u_y$。
+
+**充分性。** 若 $u,v$ 实可微且 CR 成立，则
+
+$$
+\Delta f=f(z_0+h)-f(z_0)
+=(u_x\Delta x-u_y\Delta y)+i(v_x\Delta x+v_y\Delta y)+o(|h|).
+$$
+
+用 CR 把 $v_x=-u_y$，$v_y=u_x$ 代入：
+
+$$
+\Delta f=(u_x+iv_x)(\Delta x+i\Delta y)+o(|h|)
+=(u_x+iv_x)h+o(|h|).
+$$
+
+所以差商趋于 $u_x+iv_x$，即 $f'(z_0)$ 存在。
+</Proof>
+
+<Example title="例 3.2" level="基础">
+验证 $f(z)=z^2$ 满足 CR 方程。
+
+**解：**  
+$u=x^2-y^2$，$v=2xy$。则
+
+$$
+u_x=2x,\quad u_y=-2y,\quad v_x=2y,\quad v_y=2x.
+$$
+
+所以 $u_x=v_y$，$u_y=-v_x$，CR 成立，且 $f'=u_x+iv_x=2x+2iy=2z$。
+</Example>
+
+## 3.4 导数的几何意义
+
+如果 $f'(z_0)\ne0$，那么在 $z_0$ 附近，
+
+$$
+f(z)\approx f(z_0)+f'(z_0)(z-z_0).
+$$
+
+这是一个复数乘法：模乘以 $|f'(z_0)|$，角加上 $\arg f'(z_0)$。因此解析函数在导数非零处局部保持角度（可能差一个整体旋转），这就是**共形**的雏形。
+
+<DerivativeMagnifier client:visible />
+
+观察这台放大镜时，注意“方块”而不是“点”：点只能告诉你位置，方块才能告诉你形状是否被保持。
+
+## 3.5 调和函数
+
+<Definition title="调和函数" english="harmonic function">
+设 $u$ 是实值函数，具有二阶连续偏导数。若
+
+$$
+\Delta u=u_{xx}+u_{yy}=0,
+$$
+
+则称 $u$ 为调和函数。若 $u,v$ 满足 CR 方程，则称 $v$ 是 $u$ 的共轭调和函数。
+</Definition>
+
+<Theorem title="解析函数的实部与虚部">
+若 $f=u+iv$ 在区域 $D$ 内解析，则 $u$ 与 $v$ 都在 $D$ 内调和。
+</Theorem>
+
+<Proof title="证明">
+解析函数有任意阶导数，因此 $u,v$ 有连续的二阶偏导数。由 CR：
+
+$$
+u_x=v_y,\qquad u_y=-v_x.
+$$
+
+对第一式关于 $x$ 求导，对第二式关于 $y$ 求导：
+
+$$
+u_{xx}=v_{yx},\qquad u_{yy}=-v_{xy}.
+$$
+
+混合偏导连续，$v_{yx}=v_{xy}$，所以
+
+$$
+u_{xx}+u_{yy}=v_{yx}-v_{xy}=0.
+$$
+
+同理 $v$ 也调和。
+</Proof>
+
+<Example title="例 3.3" level="基础">
+设 $u(x,y)=x^2-y^2$。求它的共轭调和函数 $v$。
+
+**解：**  
+由 CR，$v_y=u_x=2x$，所以 $v=2xy+\phi(x)$。
+
+再由 $v_x=-u_y=2y$，得 $2y+\phi'(x)=2y$，所以 $\phi'(x)=0$，$\phi$ 为常数。因此
+
+$$
+v=2xy+C.
+$$
+
+对应解析函数 $f(z)=z^2+iC$。
+</Example>
+
+## 3.6 解析函数的性质
+
+解析函数比实可导函数“刚性”强得多：
+
+- 若 $f$ 在区域 $D$ 内解析且 $f'\equiv0$，则 $f$ 为常数。
+- 解析函数的复合仍解析。
+- 若 $f$ 解析且 $f'(z_0)\ne0$，则局部有解析反函数。
+- 解析函数在一点附近的取值不能“随便拼接”；它由局部信息强烈约束。
+
+这些性质会在第 5、6 单元反复出现：Cauchy 积分公式、最大模原理、Liouville 定理，都是这种“刚性”的产物。
+
+## 3.7 例题与反例
+
+<Example title="例 3.4" level="基础">
+讨论 $f(z)=|z|^2$ 的可导性。
+
+**解：**  
+$f=u+iv$，$u=x^2+y^2$，$v=0$。于是
+
+$$
+u_x=2x,\quad u_y=2y,\quad v_x=0,\quad v_y=0.
+$$
+
+CR 要求 $2x=0$ 且 $2y=0$，只有 $z=0$ 满足。因此 $f$ 只在 $0$ 点复可导（导数为 0），但在任何邻域内都不解析。
+</Example>
+
+<CRLab client:visible />
+
+## 小结
+
+- 复导数要求差商从所有复方向趋于同一个值。
+- 解析 = 在一个邻域内处处复可导。
+- CR 方程是复可导的必要条件；加上实可微后也是充分条件。
+- 解析函数局部是旋转 + 缩放；导数非零处保角。
+- 解析函数的实部与虚部都是调和函数。
+- 只在一点可导不等于解析。
+
+下一单元，我们会把这些工具用到具体的初等函数：指数、对数、幂、三角函数，以及它们绕不开的多值性。
+
+## 参考
+
+- Beck, Marchesi, Pixton, Sabalka, *A First Course in Complex Analysis*, v1.6, 2025, CC BY 4.0。
+- Howell & Mathews, *Complex Analysis*, 2024, CC BY 4.0。
+- 术语见<a href={withBase("/glossary/")}>术语表</a>。

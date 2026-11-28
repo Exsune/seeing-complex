@@ -10,6 +10,14 @@
 
 ![第 1 单元 · Riemann 球](./docs/screenshots/unit-3d.png)
 
+![第 3 单元 · CR 方程](./docs/screenshots/unit3-cr.png)
+
+![第 4 单元 · 多值性电梯](./docs/screenshots/unit4-elevator.png)
+
+![第 5 单元 · 围道积分](./docs/screenshots/unit5-contour.png)
+
+![第 6 单元 · 奇点动物园](./docs/screenshots/unit6-zoo.png)
+
 - 中文正文 + 英文术语
 - 首版目标：6 个单元，12 个交互实验
 - 手机 / 平板 / 桌面
@@ -23,11 +31,12 @@
 - Unit 00 导览：可读
 - Unit 01 复数与复平面：可读
 - Unit 02 复变函数与映射：可读
-- 实验 01 复数运算台 + 单位根：可用
-- 实验 02 映射机器：可用
-- 实验 03 解析地形：可用
-- 实验 12 Riemann 球：可用
-- Unit 03–06 与其余实验：编写中
+- Unit 03 解析函数：可读
+- Unit 04 初等函数与多值性：可读
+- Unit 05 复积分：可读
+- Unit 06 级数与奇点：可读
+- 12 个交互实验：全部可用
+- 首版 6 单元 + 12 实验：完成
 
 `npm run check`、`npm run test`、`npm run build` 均通过。
 

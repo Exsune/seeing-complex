@@ -14,7 +14,7 @@ import {
   type Complex,
 } from "./complex";
 
-export type FunctionKey = "z2" | "inv" | "exp" | "sin" | "mobius" | "conj" | "mod2";
+export type FunctionKey = "z2" | "inv" | "exp" | "sin" | "mobius" | "conj" | "mod2" | "x2iy2";
 
 export type FunctionPreset = {
   key: FunctionKey;
@@ -79,6 +79,13 @@ export const functionPresets: Record<FunctionKey, FunctionPreset> = {
     formula: "f(z)=|z|²",
     analytic: false,
     map: (z) => c(abs2(z), 0),
+  },
+  x2iy2: {
+    key: "x2iy2",
+    label: "x² + iy²",
+    formula: "f(z)=x²+iy²",
+    analytic: false,
+    map: (z) => c(z.re * z.re, z.im * z.im),
   },
 };
 

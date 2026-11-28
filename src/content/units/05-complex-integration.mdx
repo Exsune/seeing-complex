@@ -1,0 +1,240 @@
+---
+title: "复积分"
+subtitle: "Integration Along Paths"
+order: 5
+slug: "complex-integration"
+lede: "复积分不是曲线下的面积，而是沿路径累加复数。解析性让积分只依赖端点和围道内的奇点。"
+status: "published"
+objectives:
+  - "理解复积分的定义与参数化计算"
+  - "掌握 Cauchy–Goursat 定理与路径无关性"
+  - "会用 Cauchy 积分公式与高阶导数公式"
+  - "知道围道形变、积分估计与 Liouville 定理"
+prerequisites:
+  - "第 3 单元：解析函数"
+  - "第 4 单元：初等函数与多值性"
+  - "实变量曲线积分"
+labs:
+  - "contour-theater"
+  - "cauchy-deform"
+updated: "2026-11-28"
+---
+
+import Definition from "../../components/content/Definition.astro";
+import Theorem from "../../components/content/Theorem.astro";
+import Proof from "../../components/content/Proof.astro";
+import Example from "../../components/content/Example.astro";
+import Insight from "../../components/content/Insight.astro";
+import ContourTheater from "../../components/labs/ContourTheater.tsx";
+import CauchyDeform from "../../components/labs/CauchyDeform.tsx";
+import { withBase } from "../../lib/paths";
+
+前四单元都在看“函数长什么样”。这一单元开始“沿路径走”：把 $f(z)\,dz$ 一段一段加起来。复积分的美妙之处在于，解析函数的积分常常只依赖端点和奇点，而不依赖路径的具体形状。
+
+先记住两个极端：
+
+- 解析函数在闭围道内没有奇点：积分为 0。
+- 围道内有奇点：积分由留数决定。
+
+这两个事实，就是 Cauchy 定理与留数定理的骨架。
+
+## 5.1 复积分的定义
+
+<Definition title="复积分" english="complex integral">
+设 $\gamma:[a,b]\to\mathbb C$ 是分段光滑曲线，$f$ 在 $\gamma$ 上连续。定义
+
+$$
+\int_\gamma f(z)\,dz=\int_a^b f(\gamma(t))\gamma'(t)\,dt.
+$$
+
+右边是复值函数关于实变量 $t$ 的积分，可以逐分量计算。
+</Definition>
+
+如果 $\gamma$ 是闭合的，常记作 $\oint_\gamma f(z)\,dz$。方向很重要：反向路径积分变号。
+
+<Example title="例 5.1" level="基础">
+计算 $\int_\gamma z\,dz$，其中 $\gamma$ 是从 $0$ 到 $1+i$ 的线段。
+
+**解：**  
+参数化 $\gamma(t)=t+it$，$0\le t\le1$，$\gamma'(t)=1+i$。则
+
+$$
+\int_\gamma z\,dz=\int_0^1(t+it)(1+i)\,dt=(1+i)^2\int_0^1t\,dt=\frac{(1+i)^2}{2}=i.
+$$
+
+也可以直接用原函数：$z^2/2$ 在端点处的差为 $(1+i)^2/2=i$。
+</Example>
+
+## 5.2 路径积分与估计
+
+复积分有线性性、路径可加性和反向变号：
+
+$$
+\int_\gamma(\alpha f+\beta g)\,dz=\alpha\int_\gamma f\,dz+\beta\int_\gamma g\,dz.
+$$
+
+一个重要估计是：
+
+<Theorem title="ML 估计">
+若 $|f(z)|\le M$ 在 $\gamma$ 上成立，$\gamma$ 的长度为 $L$，则
+
+$$
+\left|\int_\gamma f(z)\,dz\right|\le ML.
+$$
+</Theorem>
+
+<Proof title="证明">
+由积分定义，
+
+$$
+\left|\int_\gamma f\,dz\right|
+=\left|\int_a^b f(\gamma(t))\gamma'(t)\,dt\right|
+\le\int_a^b |f(\gamma(t))|\,|\gamma'(t)|\,dt
+\le M\int_a^b|\gamma'(t)|\,dt=ML.
+$$
+</Proof>
+
+<ContourTheater client:visible />
+
+## 5.3 Cauchy–Goursat 定理
+
+<Theorem title="Cauchy–Goursat 定理">
+设 $f$ 在单连通区域 $D$ 内解析，$\gamma$ 是 $D$ 内一条分段光滑闭曲线。则
+
+$$
+\oint_\gamma f(z)\,dz=0.
+$$
+</Theorem>
+
+如果 $f$ 有连续偏导数，可以用 Green 公式证明；Goursat 的贡献是去掉“连续偏导数”这个额外假设。对本书的读者，记住结论和“单连通 + 解析”这两个条件即可。
+
+<Proof title="Green 公式版证明">
+写 $f=u+iv$，$dz=dx+i\,dy$。则
+
+$$
+\oint_\gamma f\,dz=\oint_\gamma(u\,dx-v\,dy)+i\oint_\gamma(v\,dx+u\,dy).
+$$
+
+由 Green 公式，第一个积分等于
+
+$$
+\iint_D\left(-\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\right)dx\,dy,
+$$
+
+第二个积分等于
+
+$$
+\iint_D\left(\frac{\partial u}{\partial x}-\frac{\partial v}{\partial y}\right)dx\,dy.
+$$
+
+由 Cauchy–Riemann 方程，两个被积函数都为 0，所以积分为 0。
+</Proof>
+
+## 5.4 原函数与路径无关
+
+<Theorem title="路径无关性">
+若 $f$ 在单连通区域 $D$ 内解析，则 $f$ 在 $D$ 内有原函数 $F$（即 $F'=f$），并且对任意连接 $z_1,z_2$ 的路径 $\gamma$，
+
+$$
+\int_\gamma f(z)\,dz=F(z_2)-F(z_1).
+$$
+</Theorem>
+
+这解释了为什么很多复积分可以“像实积分一样”用原函数计算。但条件仍然是：区域单连通，$f$ 解析。
+
+<Example title="例 5.2" level="基础">
+计算 $\oint_{|z|=1}\frac{1}{z}\,dz$。
+
+**解：**  
+参数化 $z=e^{it}$，$dz=ie^{it}dt$：
+
+$$
+\oint_{|z|=1}\frac{dz}{z}
+=\int_0^{2\pi}\frac{ie^{it}}{e^{it}}\,dt
+=2\pi i.
+$$
+
+注意：$1/z$ 在 $0$ 不解析，所以不能用 Cauchy 定理；积分不为 0。
+</Example>
+
+## 5.5 Cauchy 积分公式
+
+<Theorem title="Cauchy 积分公式">
+设 $f$ 在简单闭围道 $\gamma$ 内部及边界上解析，$a$ 在 $\gamma$ 内部。则
+
+$$
+f(a)=\frac{1}{2\pi i}\oint_\gamma\frac{f(z)}{z-a}\,dz.
+$$
+</Theorem>
+
+这个公式非常强：它说边界上的值完全决定了内部的值。解析函数不是“局部随便长”的，它被边界牢牢约束。
+
+<CauchyDeform client:visible />
+
+<Example title="例 5.3" level="基础">
+计算 $\oint_{|z|=2}\frac{e^z}{z-1}\,dz$。
+
+**解：**  
+$e^z$ 在 $|z|\le2$ 内解析，$1$ 在圆内。由 Cauchy 积分公式，
+
+$$
+\oint_{|z|=2}\frac{e^z}{z-1}\,dz=2\pi i\,e^1=2\pi ei.
+$$
+</Example>
+
+## 5.6 高阶导数公式
+
+把 Cauchy 公式对 $a$ 求导，可以得到：
+
+<Theorem title="高阶导数公式">
+在 Cauchy 积分公式的条件下，
+
+$$
+f^{(n)}(a)=\frac{n!}{2\pi i}\oint_\gamma\frac{f(z)}{(z-a)^{n+1}}\,dz.
+$$
+</Theorem>
+
+推论：解析函数有任意阶导数，而且每阶导数都解析。这和实函数很不一样：实函数可以一阶可导但二阶不可导，复解析函数没有这种“半吊子”。
+
+<Example title="例 5.4" level="基础">
+计算 $\oint_{|z|=1}\frac{\cos z}{z^3}\,dz$。
+
+**解：**  
+取 $f(z)=\cos z$，$a=0$，$n=2$。则
+
+$$
+\oint_{|z|=1}\frac{\cos z}{z^3}\,dz
+=\frac{2\pi i}{2!}f''(0)
+=\pi i(-\cos0)=-\pi i.
+$$
+</Example>
+
+## 5.7 应用与推论
+
+<Theorem title="Liouville 定理">
+若 $f$ 是整函数且有界，则 $f$ 为常数。
+</Theorem>
+
+证明思路：对任意 $a$，用高阶导数公式估计 $|f'(a)|$，令半径 $R\to\infty$，得 $f'(a)=0$。
+
+由此还能证明代数基本定理：每个非常数复系数多项式都有根。
+
+<Insight title="为什么复分析这么“刚性”">
+实函数可以在一个小区域里任意修改而不影响远处；解析函数不行。它在一点的值、导数、甚至边界值，会通过积分公式约束整个区域。这种刚性是复分析最迷人的地方，也是许多“神奇结论”的来源。
+</Insight>
+
+## 小结
+
+- 复积分是沿路径累加 $f(z)\,dz$。
+- 解析函数在单连通区域内的闭围道积分为 0。
+- 有奇点时，积分由 Cauchy 公式/留数决定。
+- 边界值决定内部值；解析函数有任意阶导数。
+- 有界整函数为常数；代数基本定理是推论。
+
+下一单元，我们会把“奇点”分类，并用 Laurent 级数把局部行为拆开。
+
+## 参考
+
+- Beck, Marchesi, Pixton, Sabalka, *A First Course in Complex Analysis*, v1.6, 2025, CC BY 4.0。
+- Howell & Mathews, *Complex Analysis*, 2024, CC BY 4.0。
+- 术语见<a href={withBase("/glossary/")}>术语表</a>。

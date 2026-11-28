@@ -1,0 +1,246 @@
+---
+title: "级数与奇点"
+subtitle: "Local Portraits"
+order: 6
+slug: "series-singularities"
+lede: "解析函数在奇点附近可以拆成幂级数。Taylor 与 Laurent 级数把局部行为变成可读的“指纹”。"
+status: "published"
+objectives:
+  - "理解幂级数、收敛半径与 Taylor 展开"
+  - "掌握 Laurent 级数与主部"
+  - "会分类可去奇点、极点、本性奇点"
+  - "能从零点/极点阶数读出局部几何"
+prerequisites:
+  - "第 5 单元：复积分"
+  - "实变量级数"
+labs:
+  - "series-telescope"
+  - "singularity-zoo"
+updated: "2026-11-28"
+---
+
+import Definition from "../../components/content/Definition.astro";
+import Theorem from "../../components/content/Theorem.astro";
+import Proof from "../../components/content/Proof.astro";
+import Example from "../../components/content/Example.astro";
+import Insight from "../../components/content/Insight.astro";
+import SeriesTelescope from "../../components/labs/SeriesTelescope.tsx";
+import SingularityZoo from "../../components/labs/SingularityZoo.tsx";
+import { withBase } from "../../lib/paths";
+
+这一单元把“奇点”放到显微镜下。解析函数在奇点附近不是一团乱麻，而是可以写成一个双边幂级数：正幂部分负责“正常行为”，负幂部分负责“奇异行为”。
+
+只要看清 Laurent 级数的主部，奇点的类型就一目了然。
+
+## 6.1 复数项级数
+
+<Definition title="复数项级数" english="series of complex terms">
+设 $\{a_n\}$ 是复数序列。级数 $\sum_{n=0}^\infty a_n$ 收敛，若部分和
+
+$$
+S_N=\sum_{n=0}^N a_n
+$$
+
+在 $\mathbb C$ 中收敛。绝对收敛指数值级数 $\sum|a_n|$ 收敛。
+</Definition>
+
+复数项级数的收敛可以逐分量判断：$\sum a_n$ 收敛当且仅当 $\sum\operatorname{Re}a_n$ 与 $\sum\operatorname{Im}a_n$ 都收敛。绝对收敛仍然是更强的条件。
+
+## 6.2 幂级数
+
+<Definition title="幂级数" english="power series">
+形如
+
+$$
+\sum_{n=0}^\infty a_n(z-z_0)^n
+$$
+
+的级数称为幂级数。存在收敛半径 $R\in[0,\infty]$，使得在 $|z-z_0|\lt R$ 内绝对收敛，在 $|z-z_0|\gt R$ 发散。
+</Definition>
+
+收敛半径可以用比值/根值判别：
+
+$$
+R=\frac{1}{\limsup_{n\to\infty}|a_n|^{1/n}}.
+$$
+
+在收敛圆盘内，幂级数定义了一个解析函数，并且可以逐项求导、逐项积分。
+
+<Example title="例 6.1" level="基础">
+求 $\sum_{n=0}^\infty \frac{z^n}{2^n}$ 的收敛半径与和函数。
+
+**解：**  
+系数 $a_n=2^{-n}$，所以
+
+$$
+R=\frac{1}{\limsup |2^{-n}|^{1/n}}=2.
+$$
+
+在 $|z|\lt2$ 内，这是几何级数：
+
+$$
+\sum_{n=0}^\infty\left(\frac z2\right)^n=\frac{1}{1-z/2}=\frac{2}{2-z}.
+$$
+</Example>
+
+## 6.3 Taylor 级数
+
+<Theorem title="Taylor 定理">
+若 $f$ 在圆盘 $|z-z_0|\lt R$ 内解析，则
+
+$$
+f(z)=\sum_{n=0}^\infty a_n(z-z_0)^n,\qquad
+a_n=\frac{f^{(n)}(z_0)}{n!}.
+$$
+
+级数在该圆盘内收敛，并且可以逐项求导。
+</Theorem>
+
+<Proof title="Taylor 定理的证明">
+取 $0\lt r\lt R$，对圆盘内任意 $z$ 与圆周 $|w-z_0|=r$，由 Cauchy 积分公式：
+
+$$
+f(z)=\frac{1}{2\pi i}\oint_{|w-z_0|=r}\frac{f(w)}{w-z}\,dw.
+$$
+
+把 $\frac{1}{w-z}$ 展开为几何级数：
+
+$$
+\frac{1}{w-z}=\frac{1}{(w-z_0)-(z-z_0)}
+=\frac{1}{w-z_0}\sum_{n=0}^\infty\left(\frac{z-z_0}{w-z_0}\right)^n.
+$$
+
+因为 $|z-z_0|\lt r=|w-z_0|$，级数一致收敛，可以逐项积分：
+
+$$
+f(z)=\sum_{n=0}^\infty\left(\frac{1}{2\pi i}\oint_{|w-z_0|=r}\frac{f(w)}{(w-z_0)^{n+1}}dw\right)(z-z_0)^n.
+$$
+
+括号内正是 $f^{(n)}(z_0)/n!$。
+</Proof>
+
+<Example title="例 6.2" level="基础">
+求 $e^z$ 在 $0$ 处的 Taylor 级数。
+
+**解：**  
+$f^{(n)}(0)=e^0=1$，所以
+
+$$
+e^z=\sum_{n=0}^\infty\frac{z^n}{n!},
+$$
+
+收敛半径为 $\infty$。
+</Example>
+
+<SeriesTelescope client:visible />
+
+## 6.4 Laurent 级数
+
+在奇点附近，函数可能不能展开成普通幂级数，但可以在圆环域内展开成双边级数。
+
+<Theorem title="Laurent 定理">
+若 $f$ 在圆环 $r\lt|z-z_0|\lt R$ 内解析，则
+
+$$
+f(z)=\sum_{n=-\infty}^\infty a_n(z-z_0)^n,
+$$
+
+其中
+
+$$
+a_n=\frac{1}{2\pi i}\oint_{|z-z_0|=\rho}\frac{f(z)}{(z-z_0)^{n+1}}dz,
+\qquad r\lt\rho\lt R.
+$$
+</Theorem>
+
+负幂部分
+
+$$
+\sum_{n=1}^\infty a_{-n}(z-z_0)^{-n}
+$$
+
+称为**主部**。它决定奇点的类型。
+
+<Example title="例 6.3" level="基础">
+求 $f(z)=\dfrac{1}{z(z-1)}$ 在 $0\lt|z|\lt1$ 内的 Laurent 展开。
+
+**解：**
+
+$$
+\frac{1}{z(z-1)}=-\frac{1}{z}\cdot\frac{1}{1-z}
+=-\frac{1}{z}(1+z+z^2+\cdots)
+=-\frac{1}{z}-1-z-z^2-\cdots.
+$$
+
+主部只有 $-1/z$，所以 $z=0$ 是一阶极点。
+</Example>
+
+## 6.5 孤立奇点
+
+<Definition title="孤立奇点分类" english="classification of isolated singularities">
+设 $z_0$ 是 $f$ 的孤立奇点，Laurent 主部为 $\sum_{n=1}^\infty a_{-n}(z-z_0)^{-n}$。
+
+- 若所有 $a_{-n}=0$，称 $z_0$ 为**可去奇点**；
+- 若只有有限多个 $a_{-n}\ne0$，称 $z_0$ 为**极点**；最大 $n$ 称为阶；
+- 若有无穷多个 $a_{-n}\ne0$，称 $z_0$ 为**本性奇点**。
+</Definition>
+
+<SingularityZoo client:visible />
+
+<Example title="例 6.4" level="基础">
+分类 $f(z)=\dfrac{\sin z}{z}$ 在 $z=0$ 的奇点。
+
+**解：**  
+$\sin z=z-z^3/6+\cdots$，所以
+
+$$
+\frac{\sin z}{z}=1-\frac{z^2}{6}+\cdots.
+$$
+
+没有负幂项，$z=0$ 是可去奇点。补充定义 $f(0)=1$ 后，函数在 $0$ 解析。
+</Example>
+
+## 6.6 零点与极点
+
+若 $f$ 在 $z_0$ 解析且
+
+$$
+f(z)=(z-z_0)^m g(z),\qquad g(z_0)\ne0,
+$$
+
+则称 $z_0$ 是 $f$ 的 $m$ 阶零点。若 $1/f$ 在 $z_0$ 有 $m$ 阶极点，则 $f$ 在 $z_0$ 有 $m$ 阶零点。
+
+零点和极点在相位图上都表现为“颜色绕圈”：
+
+- $m$ 阶零点：相位绕一圈转 $m$ 圈；
+- $m$ 阶极点：相位绕一圈反向转 $m$ 圈。
+
+<Example title="例 6.5" level="基础">
+分类 $f(z)=e^{1/z}$ 在 $z=0$ 的奇点。
+
+**解：**
+
+$$
+e^{1/z}=1+\frac{1}{z}+\frac{1}{2!z^2}+\frac{1}{3!z^3}+\cdots.
+$$
+
+主部有无穷多项，所以 $z=0$ 是本性奇点。
+</Example>
+
+## 6.7 小结
+
+- 幂级数在收敛圆盘内定义解析函数。
+- Taylor 级数用导数系数；Laurent 级数允许负幂。
+- 主部决定奇点类型：无负幂、有限负幂、无限负幂。
+- 零点/极点的阶数可以从相位图的绕数读出。
+- 留数就是 Laurent 展开中 $a_{-1}$，下一阶段会用它计算积分。
+
+<Insight title="为什么主部这么重要">
+主部是函数在奇点附近的“奇异指纹”。可去奇点的主部为空，极点的主部是有限多项式，本性奇点的主部是无限级数。留数只取其中一项 $a_{-1}$，却足以决定围道积分。
+</Insight>
+
+## 参考
+
+- Beck, Marchesi, Pixton, Sabalka, *A First Course in Complex Analysis*, v1.6, 2025, CC BY 4.0。
+- Howell & Mathews, *Complex Analysis*, 2024, CC BY 4.0。
+- 术语见<a href={withBase("/glossary/")}>术语表</a>。
