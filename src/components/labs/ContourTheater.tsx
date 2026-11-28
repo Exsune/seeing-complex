@@ -210,7 +210,7 @@ export default function ContourTheater() {
     <LabShell
       number="08"
       title="围道积分剧场"
-      task="切换函数与路径，调节采样数，观察 f(z)Δz 如何累加成积分；1/z 绕原点一圈为什么不是 0？"
+      task="换函数和路径，调采样数，看 f(z)Δz 怎样累加成积分；1/z 绕原点一圈不是 0。"
       stage={
         <div ref={stageRef} style={{ width: "100%", height: "100%" }}>
           <canvas ref={canvasRef} className="lab-canvas" role="img" aria-label="围道积分交互图" />

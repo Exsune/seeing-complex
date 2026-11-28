@@ -281,7 +281,7 @@ export default function CRLab() {
     <LabShell
       number="05"
       title="Cauchy–Riemann 方程实验"
-      task="切换函数，观察红色残差场与小方块的像：CR 成立时，小方块为什么保持形状？"
+      task="切换函数，看红色残差场和小方块的像；CR 成立时，方块会保持形状。"
       stage={
         <div ref={stageRef} style={{ width: "100%", height: "100%" }}>
           <canvas

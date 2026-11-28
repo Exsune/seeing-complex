@@ -185,7 +185,7 @@ export default function BranchCut() {
     <LabShell
       number="07"
       title="分支切割切换器"
-      task="拖动切割角度，观察相位图在哪里断开；再点击平面上的点，比较主值与其他分支。"
+      task="拖动切割角度，找相位图断开的位置；再点平面上的点，比较主值和其他分支。"
       stage={
         <div ref={stageRef} style={{ width: "100%", height: "100%" }}>
           <canvas

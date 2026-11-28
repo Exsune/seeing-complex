@@ -3,7 +3,7 @@ title: "复变函数与映射"
 subtitle: "Functions as Maps"
 order: 2
 slug: "functions-mappings"
-lede: "复变函数不是两条实函数拼在一起，而是平面到平面的映射。先学会看网格、曲线和区域如何被搬动。"
+lede: "复变函数把整个平面搬到另一个平面。先看网格、曲线和区域怎么动，再回到公式。"
 status: "published"
 objectives:
   - "理解复变函数的实部/虚部表示与定义域"
@@ -28,9 +28,9 @@ import MappingMachine from "../../components/labs/MappingMachine.tsx";
 import AnalyticLandscape from "../../components/labs/AnalyticLandscape.tsx";
 import { withBase } from "../../lib/paths";
 
-第 1 单元里，复数是一个点。这一单元里，点开始“动”起来：一个复变函数把 z 平面上的点搬到 w 平面上的点。难点不在算 $f(z)$，而在看懂它如何搬动整片网格、曲线和区域。
+第 1 单元里，复数是一个点。这一单元里，点开始“动”起来：一个复变函数把 z 平面上的点搬到 w 平面上的点。算 $f(z)$ 通常不难，难的是看懂它怎样搬动整片网格、曲线和区域。
 
-先记住一个画面：**复变函数是一台映射机器。** 输入一个平面，输出另一个平面；网格被拉弯、旋转、折叠，奇点附近甚至被撕开。
+把复变函数想成一台映射机器：输入一个平面，输出另一个平面。网格被拉弯、旋转、折叠，奇点附近甚至会被撕开。
 
 ## 2.1 复变函数
 

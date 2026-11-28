@@ -204,7 +204,7 @@ export default function SeriesTelescope() {
     <LabShell
       number="10"
       title="级数望远镜"
-      task="增加部分和阶数 N，比较 f(z) 与 S_N(z) 的相位图；在收敛域外，部分和为什么发散？"
+      task="增大 N，对照 f(z) 和 S_N(z) 的相位图；在收敛域外，部分和会散开。"
       stage={
         <div ref={stageRef} style={{ width: "100%", height: "100%" }}>
           <canvas ref={canvasRef} className="lab-canvas" role="img" aria-label="Taylor 与 Laurent 部分和相位图" />

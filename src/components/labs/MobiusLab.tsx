@@ -298,7 +298,7 @@ export default function MobiusLab() {
     <LabShell
       number="14"
       title="Möbius 变换"
-      task="拖动 z，观察网格、单位圆和圆如何被搬动；Möbius 变换为什么把圆映成圆？"
+      task="拖动 z，看网格、单位圆和圆怎么动；Möbius 变换会把圆映成圆。"
       stage={
         <div ref={stageRef} style={{ width: "100%", height: "100%" }}>
           <canvas

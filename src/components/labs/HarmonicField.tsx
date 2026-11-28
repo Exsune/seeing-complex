@@ -204,7 +204,7 @@ export default function HarmonicField() {
     <LabShell
       number="15"
       title="调和函数与流场"
-      task="切换流场，观察等势线与流线为什么正交；源、涡、偶极子的几何有什么不同？"
+      task="换一种流场，看等势线和流线怎样正交；源、涡、偶极子长得不一样。"
       stage={
         <div ref={stageRef} style={{ width: "100%", height: "100%" }}>
           <canvas ref={canvasRef} className="lab-canvas" role="img" aria-label="复势的等势线与流线" />

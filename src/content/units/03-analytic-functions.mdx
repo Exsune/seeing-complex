@@ -3,7 +3,7 @@ title: "解析函数"
 subtitle: "Derivative as Rotation"
 order: 3
 slug: "analytic-functions"
-lede: "复导数不是两个偏导数的表，而是局部旋转 + 缩放。Cauchy–Riemann 方程把这件事写成代数条件。"
+lede: "复导数可以看成一个复数乘法：局部转一下、放大一点。Cauchy–Riemann 方程把这个画面写成代数条件。"
 status: "published"
 objectives:
   - "理解复导数的定义与几何意义"
@@ -28,9 +28,9 @@ import DerivativeMagnifier from "../../components/labs/DerivativeMagnifier.tsx";
 import CRLab from "../../components/labs/CRLab.tsx";
 import { withBase } from "../../lib/paths";
 
-第 2 单元里，我们看到解析函数在局部像“旋转 + 缩放”。这一单元把这句话变成严格定义：复导数存在，意味着差商从所有方向逼近同一个复数；这个要求会强迫实部与虚部满足 Cauchy–Riemann 方程。
+第 2 单元里，我们看到解析函数在局部像“旋转 + 缩放”。这一单元把这幅画面写成严格定义：复导数存在，意味着差商从所有方向逼近同一个复数。这个要求会强迫实部与虚部满足 Cauchy–Riemann 方程。
 
-一句话总结：**复可导 = 实可微 + Cauchy–Riemann。** 但“实可微”不是“偏导数存在”，而是要求一个真正的线性近似。
+可以先记成：**复可导 = 实可微 + Cauchy–Riemann。** 这里的“实可微”要求一个真正的线性近似，光有偏导数还不够。
 
 ## 3.1 复导数
 

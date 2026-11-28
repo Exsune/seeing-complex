@@ -169,7 +169,7 @@ export default function LaplaceROC() {
     <LabShell
       number="16"
       title="Laplace 变换与收敛域"
-      task="观察极点位置与 ROC 的关系；右半平面有极点时，系统还稳定吗？"
+      task="看极点位置和 ROC 的关系；极点跑到右半平面，系统就不稳定了。"
       stage={
         <div ref={stageRef} style={{ width: "100%", height: "100%" }}>
           <canvas ref={canvasRef} className="lab-canvas" role="img" aria-label="Laplace 变换的 s 平面极点与收敛域" />

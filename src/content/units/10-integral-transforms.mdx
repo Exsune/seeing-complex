@@ -3,7 +3,7 @@ title: "积分变换"
 subtitle: "Fourier and Laplace"
 order: 10
 slug: "integral-transforms"
-lede: "Fourier 与 Laplace 变换把函数搬到频率/复频率空间。收敛域与极点，决定了变换能不能取、系统稳不稳定。"
+lede: "Fourier 和 Laplace 变换把函数搬到频率空间。收敛域和极点，决定了变换能不能取、系统稳不稳定。"
 status: "published"
 objectives:
   - "理解 Fourier 变换与逆变换"
@@ -27,9 +27,9 @@ import Insight from "../../components/content/Insight.astro";
 import LaplaceROC from "../../components/labs/LaplaceROC.tsx";
 import { withBase } from "../../lib/paths";
 
-复变函数不只服务于“纯数学”。工程里最常见的 Fourier 与 Laplace 变换，本质上都是复平面上的积分。
+工程里最常见的 Fourier 和 Laplace 变换，本质上都是复平面上的积分。
 
-这一单元不追求变换表，而是把三件事说清楚：
+这一单元不打算堆变换表，只想把三件事说清楚：
 
 - 变换把函数搬到另一个空间；
 - Laplace 变换有收敛域；

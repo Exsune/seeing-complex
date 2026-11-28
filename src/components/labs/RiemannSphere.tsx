@@ -185,7 +185,7 @@ export default function RiemannSphere() {
     <LabShell
       number="12"
       title="Riemann 球与无穷远点"
-      task="拖动平面上的点或球面，观察球极投影如何把复平面加上一个无穷远点。"
+      task="拖动平面上的点或球面，看球极投影怎样把复平面加上一个无穷远点。"
       stageClassName="lab-stage lab-stage--3d"
       stage={
         <div

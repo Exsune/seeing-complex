@@ -182,7 +182,7 @@ export default function AnalyticLandscape() {
     <LabShell
       number="03"
       title="解析地形"
-      task="旋转 |f(z)| 曲面，看看零点、极点与相位色如何把函数的“地形”暴露出来。"
+      task="转动 |f(z)| 曲面，找一找零点、极点和相位色之间的关系。"
       stageClassName="lab-stage lab-stage--3d"
       stage={
         <div

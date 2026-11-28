@@ -245,7 +245,7 @@ export default function DerivativeMagnifier() {
     <LabShell
       number="04"
       title="导数放大镜"
-      task="缩小 h，观察小方块在 w 平面的像：它是否越来越像一次旋转 + 缩放？"
+      task="把 h 调小，看看小方块的像会不会越来越像一次旋转加缩放。"
       stage={
         <div ref={stageRef} style={{ width: "100%", height: "100%" }}>
           <canvas

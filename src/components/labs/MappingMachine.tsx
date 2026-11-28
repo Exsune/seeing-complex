@@ -357,7 +357,7 @@ export default function MappingMachine() {
     <LabShell
       number="02"
       title="映射机器"
-      task="拖动 z，比较左右两个平面：网格如何弯折，单位圆变成什么，局部是旋转还是拉伸？"
+      task="拖动 z，对照左右两个平面：网格怎么弯，单位圆变成什么，局部是在转还是在拉。"
       stage={
         <div ref={stageRef} style={{ width: "100%", height: "100%" }}>
           <canvas

@@ -171,7 +171,7 @@ export default function MultiValuedElevator() {
     <LabShell
       number="06"
       title="多值性电梯"
-      task="沿路径绕分支点走一圈，观察 log 或 sqrt 的取值如何换到另一张叶子。"
+      task="沿着路径绕分支点走一圈，看 log 或 sqrt 的值怎么换到另一张叶子。"
       stageClassName="lab-stage lab-stage--3d"
       stage={
         <div

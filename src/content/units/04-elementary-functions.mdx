@@ -3,7 +3,7 @@ title: "初等函数与多值性"
 subtitle: "Many Values, One Surface"
 order: 4
 slug: "elementary-functions"
-lede: "指数、对数、幂与三角函数在复数世界里会变得多值。分支与 Riemann 面不是补丁，而是几何本身。"
+lede: "指数、对数、幂到了复平面会变得多值。分支切割和 Riemann 面，就是给这些多值函数找一张合适的定义域。"
 status: "published"
 objectives:
   - "掌握复指数、复对数、复幂的定义与性质"
@@ -28,9 +28,9 @@ import MultiValuedElevator from "../../components/labs/MultiValuedElevator.tsx";
 import BranchCut from "../../components/labs/BranchCut.tsx";
 import { withBase } from "../../lib/paths";
 
-实函数里，指数、对数、幂、三角函数都“老老实实”是单值的。到了复平面，指数仍然单值，但对数开始有无穷多个值，幂函数也随之多值。
+实函数里，指数、对数、幂、三角函数都“老老实实”是单值的。到了复平面，指数仍然单值，但对数开始有无穷多个值，幂函数也跟着多值。
 
-这一单元的核心不是背公式，而是理解：**多值性不是错误，而是定义域的形状不够好。** 把定义域换成 Riemann 面，多值函数就变成单值函数。
+这一单元想讲清楚一件事：**多值性来自定义域的形状。** 把定义域换成 Riemann 面，多值函数就变成单值函数。
 
 ## 4.1 复指数函数
 

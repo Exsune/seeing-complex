@@ -144,7 +144,7 @@ export default function SingularityZoo() {
     <LabShell
       number="11"
       title="奇点动物园"
-      task="比较可去奇点、极点、本性奇点的相位图：绕 z=0 一圈，颜色转几圈？"
+      task="对照可去奇点、极点、本性奇点的相位图：绕 z=0 一圈，颜色各转几圈。"
       stage={
         <div ref={stageRef} style={{ width: "100%", height: "100%" }}>
           <canvas ref={canvasRef} className="lab-canvas" role="img" aria-label="四类孤立奇点的相位图对比" />

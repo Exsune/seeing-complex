@@ -171,7 +171,7 @@ export default function RealIntegral() {
     <LabShell
       number="13"
       title="实积分与留数"
-      task="增大 R，观察实轴积分如何逼近 π；上半圆弧的贡献为什么趋近 0？"
+      task="把 R 调大，看实轴积分怎样逼近 π，上半圆弧的贡献怎样变小。"
       stage={
         <div ref={stageRef} style={{ width: "100%", height: "100%" }}>
           <canvas ref={canvasRef} className="lab-canvas" role="img" aria-label="半圆围道与实积分近似" />

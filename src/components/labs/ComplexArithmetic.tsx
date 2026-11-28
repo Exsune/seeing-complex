@@ -301,7 +301,7 @@ export default function ComplexArithmetic() {
     <LabShell
       number="01"
       title="复数运算台 + 单位根"
-      task="拖动 z 和 w，观察复数乘法为什么是“模相乘、角相加”；再切到单位根模式。"
+      task="拖动 z 和 w，看乘法怎样把模相乘、角相加；再切到单位根模式。"
       stage={
         <div ref={stageRef} style={{ width: "100%", height: "100%" }}>
           <canvas

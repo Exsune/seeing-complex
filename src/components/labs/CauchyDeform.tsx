@@ -194,7 +194,7 @@ export default function CauchyDeform() {
     <LabShell
       number="09"
       title="Cauchy 形变环"
-      task="收缩围道，观察积分值何时不变、何时跳变；跨过奇点时发生了什么？"
+      task="把围道慢慢缩小，看积分值什么时候不变、什么时候跳。"
       stage={
         <div ref={stageRef} style={{ width: "100%", height: "100%" }}>
           <canvas ref={canvasRef} className="lab-canvas" role="img" aria-label="Cauchy 围道形变交互图" />
