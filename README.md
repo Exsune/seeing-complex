@@ -70,6 +70,12 @@ Astro + React islands + TypeScript + MDX + KaTeX + Three.js/R3F + Canvas 2D。
 
 推送到 `main` 后由 GitHub Actions 自动构建并部署到 GitHub Pages。
 
+首次部署前需要在 GitHub 仓库里启用 Pages：
+
+1. 打开 `https://github.com/Exsune/seeing-complex/settings/pages`
+2. Build and deployment → Source 选择 **GitHub Actions**
+3. 回到 Actions，重新运行 `Deploy to GitHub Pages`
+
 仓库：`Exsune/seeing-complex`  
 地址：`https://exsune.github.io/seeing-complex/`
 
