@@ -28,10 +28,11 @@ export const roadmap: RoadmapUnit[] = [
   },
   {
     order: "02",
+    slug: "functions-mappings",
     title: "复变函数与映射",
     subtitle: "Functions as maps",
     blurb: "从平面到平面的映射；网格如何弯折，解析地形如何暴露零极点。",
-    status: "writing",
+    status: "published",
   },
   {
     order: "03",

@@ -1,0 +1,235 @@
+---
+title: "复变函数与映射"
+subtitle: "Functions as Maps"
+order: 2
+slug: "functions-mappings"
+lede: "复变函数不是两条实函数拼在一起，而是平面到平面的映射。先学会看网格、曲线和区域如何被搬动。"
+status: "published"
+objectives:
+  - "理解复变函数的实部/虚部表示与定义域"
+  - "区分复极限与沿路径逼近"
+  - "能从网格变形读出映射的几何行为"
+  - "知道解析地形、零点、极点与多值性的第一印象"
+prerequisites:
+  - "第 1 单元：复数与复平面"
+  - "多元函数与极限的基础"
+labs:
+  - "mapping-machine"
+  - "analytic-landscape"
+updated: "2026-11-28"
+---
+
+import Definition from "../../components/content/Definition.astro";
+import Theorem from "../../components/content/Theorem.astro";
+import Proof from "../../components/content/Proof.astro";
+import Example from "../../components/content/Example.astro";
+import Insight from "../../components/content/Insight.astro";
+import MappingMachine from "../../components/labs/MappingMachine.tsx";
+import AnalyticLandscape from "../../components/labs/AnalyticLandscape.tsx";
+import { withBase } from "../../lib/paths";
+
+第 1 单元里，复数是一个点。这一单元里，点开始“动”起来：一个复变函数把 z 平面上的点搬到 w 平面上的点。难点不在算 $f(z)$，而在看懂它如何搬动整片网格、曲线和区域。
+
+先记住一个画面：**复变函数是一台映射机器。** 输入一个平面，输出另一个平面；网格被拉弯、旋转、折叠，奇点附近甚至被撕开。
+
+## 2.1 复变函数
+
+<Definition title="复变函数" english="complex function">
+设 $D\subseteq\mathbb C$。一个复变函数 $f$ 把每个 $z\in D$ 对应到一个复数 $w=f(z)$。写成实部和虚部：
+
+$$
+f(z)=u(x,y)+iv(x,y),\qquad z=x+iy,
+$$
+
+其中 $u,v$ 是实值函数。$D$ 叫定义域，$\{f(z):z\in D\}$ 叫值域。
+</Definition>
+
+把 $f$ 看成两个实函数 $u,v$ 并不会错，但会丢掉最重要的信息：$u$ 和 $v$ 不是随便拼的。复分析研究的，正是那些让 $f$ 具有“复结构”的特殊函数。
+
+<Example title="例 2.1" level="基础">
+写出 $f(z)=z^2$ 的实部和虚部。
+
+**解：**  
+设 $z=x+iy$，则
+
+$$
+z^2=(x^2-y^2)+2xyi.
+$$
+
+所以 $u(x,y)=x^2-y^2$，$v(x,y)=2xy$。这两个实函数不是独立的：它们由同一个复函数 $z^2$ 绑定在一起。
+</Example>
+
+## 2.2 极限与连续
+
+复极限的定义和实极限形式相同，只是距离换成复平面上的距离：
+
+<Definition title="复极限" english="complex limit">
+设 $f$ 在 $z_0$ 的某个去心邻域内有定义。若存在 $L\in\mathbb C$，使得对任意 $\varepsilon\gt0$，都存在 $\delta\gt0$，当 $0\lt|z-z_0|\lt\delta$ 时，
+
+$$
+|f(z)-L|\lt\varepsilon,
+$$
+
+则称 $z\to z_0$ 时 $f(z)\to L$，记作 $\lim_{z\to z_0}f(z)=L$。
+</Definition>
+
+注意：$z$ 可以从**任何方向、任何路径**逼近 $z_0$。这和实极限只从左右两侧逼近很不一样。复极限存在，要求所有路径都通向同一个值。
+
+<Theorem title="复极限与实部/虚部">
+设 $f=u+iv$，$L=A+iB$。则
+
+$$
+\lim_{z\to z_0}f(z)=L
+$$
+
+当且仅当
+
+$$
+\lim_{z\to z_0}u(z)=A,\qquad \lim_{z\to z_0}v(z)=B.
+$$
+</Theorem>
+
+<Proof title="证明">
+若 $f(z)\to L$，则
+
+$$
+|u(z)-A|\le |f(z)-L|,\qquad |v(z)-B|\le |f(z)-L|,
+$$
+
+所以 $u\to A$，$v\to B$。
+
+反过来，若 $u\to A$，$v\to B$，则
+
+$$
+|f(z)-L|=|(u-A)+i(v-B)|\le |u-A|+|v-B|\to0.
+$$
+
+两边合起来即得结论。
+</Proof>
+
+连续性也类似：$f$ 在 $z_0$ 连续，当且仅当 $\lim_{z\to z_0}f(z)=f(z_0)$。由于复极限要求所有路径一致，复连续性通常比“实部、虚部分别连续”更强吗？其实两者等价；真正变强的是**可导**。
+
+<Insight title="为什么复可导比实可导强">
+实函数 $f:\mathbb R\to\mathbb R$ 只要左右导数一致就可导。复函数要求从所有方向逼近的差商都相同。这个额外的约束会强迫实部与虚部满足 Cauchy–Riemann 方程，下一单元会看到。
+</Insight>
+
+## 2.3 映射的几何
+
+看复变函数最好的方式，不是盯着公式，而是看它如何搬动图形：
+
+- 一个点 $z$ 被搬到 $f(z)$；
+- 一条曲线 $\gamma$ 被搬成曲线 $f(\gamma)$；
+- 一片区域 $D$ 被搬成区域 $f(D)$；
+- 一张网格被搬成一张弯折的网格。
+
+<MappingMachine client:visible />
+
+这台机器里，左边是 z 平面，右边是 w 平面。拖动 z，注意三件事：
+
+1. 网格线是否仍然相交成直角？
+2. 单位圆变成了什么？
+3. 读数里的 $f'(z)$ 如何对应局部的旋转与缩放？
+
+<Example title="例 2.2" level="基础">
+求 $f(z)=z^2$ 把竖直线 $x=1$ 映成什么。
+
+**解：**  
+令 $z=1+iy$。则
+
+$$
+z^2=(1-y^2)+2yi.
+$$
+
+设 $w=u+iv$，则 $u=1-y^2$，$v=2y$。消去 $y$：
+
+$$
+u=1-\frac{v^2}{4}.
+$$
+
+这是一条开口向左的抛物线。竖直直线被 $z^2$ 弯成了抛物线。
+</Example>
+
+## 2.4 局部行为预告
+
+如果 $f$ 在 $z_0$ 可导，且 $f'(z_0)\ne0$，那么在 $z_0$ 附近，
+
+$$
+f(z)\approx f(z_0)+f'(z_0)(z-z_0).
+$$
+
+右边是一个复数乘法：模乘以 $|f'(z_0)|$，角加上 $\arg f'(z_0)$。所以解析函数在导数非零的地方，局部看起来就是**旋转 + 缩放**。
+
+这就是“共形”的雏形：它不仅把网格线映成曲线，还保持两条曲线之间的夹角。第 3 单元会把这件事说严格。
+
+<Example title="例 2.3" level="基础">
+设 $f(z)=z^2$，在 $z_0=1+i$ 处，局部缩放和旋转各是多少？
+
+**解：**  
+$f'(z)=2z$，所以 $f'(1+i)=2+2i$。
+
+$$
+|f'(1+i)|=\sqrt{8}=2\sqrt2,\qquad \arg f'(1+i)=\frac{\pi}{4}.
+$$
+
+局部缩放约 $2.83$ 倍，旋转 $45^\circ$。
+</Example>
+
+## 2.5 多值性预告
+
+有些“函数”从一个 $z$ 出发，会给出多个 $w$。例如
+
+$$
+w^2=z
+$$
+
+给出两个值 $w=\pm\sqrt z$。这并不是“算错了”，而是多值函数。为了让函数单值，需要选择分支或引入 Riemann 面。
+
+第 4 单元会用“多值性电梯”把它讲清楚。现在只需要记住：**复变函数不总是单值的；分支是函数定义的一部分。**
+
+<Example title="例 2.4" level="基础">
+$z=1$ 时，$w^2=z$ 有几个解？
+
+**解：**  
+$w^2=1$ 有两个解：$w=1$ 和 $w=-1$。如果把 $z$ 绕着 0 转一圈，$\sqrt z$ 的两个值会互换；这就是分支点的几何来源。
+</Example>
+
+## 2.6 解析地形
+
+把 $|f(z)|$ 画成高度，把 $\arg f(z)$ 画成颜色，就得到函数的“地形图”。零点像谷底，极点像尖峰，相位色则告诉你绕一圈转了多少。
+
+<AnalyticLandscape client:visible />
+
+看这台 3D 地形时，可以分三层：
+
+- **高度**：$|f|$ 的大小，零点、极点最明显；
+- **颜色**：相位 $\arg f$，颜色转几圈表示零极点的阶；
+- **线框**：帮助看清曲面的折叠和陡峭程度。
+
+## 2.7 例子与反例
+
+| 函数 | 解析？ | 几何直觉 |
+|---|---|---|
+| $z^2$ | 是 | 角度加倍，模平方；把第一象限压成上半平面 |
+| $1/z$ | 是（$z\ne0$） | 反演 + 共轭旋转；单位圆内外互换 |
+| $e^z$ | 是 | 周期 $2\pi i$；把水平带映成角扇区 |
+| $\bar z$ | 否 | 反射；保角但反向 |
+| $\lvert z\rvert^2$ | 否 | 只依赖模，方向信息丢失 |
+
+反例很重要：$\bar z$ 和 $|z|^2$ 都能画得很漂亮，但它们不解析。复分析里“看起来光滑”不等于“复可导”。
+
+## 小结
+
+- 复变函数是平面到平面的映射，写成 $f=u+iv$。
+- 复极限要求所有路径一致；连续 ↔ 实部、虚部分别连续。
+- 网格、曲线、区域的像，比公式更能说明映射的几何行为。
+- 解析函数在导数非零处局部是旋转 + 缩放。
+- 多值性与分支是复变函数绕不开的结构。
+- 解析地形把模与相位分开，又叠在一起。
+
+下一单元，我们会把“局部旋转 + 缩放”变成严格的定义：复导数、Cauchy–Riemann 方程与调和函数。
+
+## 参考
+
+- Beck, Marchesi, Pixton, Sabalka, *A First Course in Complex Analysis*, v1.6, 2025, CC BY 4.0。
+- Howell & Mathews, *Complex Analysis*, 2024, CC BY 4.0。
+- 术语见<a href={withBase("/glossary/")}>术语表</a>。

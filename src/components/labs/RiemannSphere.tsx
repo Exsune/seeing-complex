@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Html, Line, OrbitControls } from "@react-three/drei";
 import { formatComplex, c } from "../../lib/complex";
 import LabShell from "./LabShell";
+import { useStageResize } from "./useStageResize";
+import { useThemeDark } from "./useThemeDark";
 
 type PlanePoint = { x: number; z: number };
 
@@ -171,27 +173,11 @@ function SphereScene({
 
 export default function RiemannSphere() {
   const [point, setPoint] = useState<PlanePoint>({ x: 1.55, z: 1.15 });
-  const [dark, setDark] = useState(false);
+  const dark = useThemeDark();
+  const stageRef = useRef<HTMLDivElement>(null);
+  useStageResize(stageRef);
   const complex = c(point.x, point.z);
   const projected = project(point);
-
-  useEffect(() => {
-    const sync = () => setDark(document.documentElement.dataset.theme === "dark");
-    sync();
-    const observer = new MutationObserver(sync);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => observer.disconnect();
-  }, []);
-
-  // Astro islands can mount after the initial layout pass. A single resize
-  // tick makes R3F recompute the orthographic frustum instead of staying at
-  // the zero-size camera it may have seen on first mount.
-  useEffect(() => {
-    const id = window.setTimeout(() => {
-      window.dispatchEvent(new Event("resize"));
-    }, 300);
-    return () => window.clearTimeout(id);
-  }, []);
 
   const reset = () => setPoint({ x: 1.55, z: 1.15 });
 
@@ -203,6 +189,7 @@ export default function RiemannSphere() {
       stageClassName="lab-stage lab-stage--3d"
       stage={
         <div
+          ref={stageRef}
           className="lab-3d"
           style={{ height: "100%" }}
           role="img"

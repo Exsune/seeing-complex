@@ -4,6 +4,10 @@
 
 ![首页](./docs/screenshots/home.png)
 
+![第 2 单元 · 映射机器](./docs/screenshots/unit2-mapping.png)
+
+![第 2 单元 · 解析地形](./docs/screenshots/unit2-landscape.png)
+
 ![第 1 单元 · Riemann 球](./docs/screenshots/unit-3d.png)
 
 - 中文正文 + 英文术语
@@ -18,9 +22,12 @@
 - M1 设计系统与站点骨架：完成
 - Unit 00 导览：可读
 - Unit 01 复数与复平面：可读
+- Unit 02 复变函数与映射：可读
 - 实验 01 复数运算台 + 单位根：可用
+- 实验 02 映射机器：可用
+- 实验 03 解析地形：可用
 - 实验 12 Riemann 球：可用
-- Unit 02–06 与其余实验：编写中
+- Unit 03–06 与其余实验：编写中
 
 `npm run check`、`npm run test`、`npm run build` 均通过。
 

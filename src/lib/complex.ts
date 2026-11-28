@@ -47,6 +47,16 @@ export const principalLog = (a: Complex): Complex => log(a, 0);
 
 export const pow = (a: Complex, b: Complex): Complex => exp(mul(b, principalLog(a)));
 
+export const sin = (a: Complex): Complex => {
+  const iz = mul(I, a);
+  return div(sub(exp(iz), exp(neg(iz))), c(0, 2));
+};
+
+export const cos = (a: Complex): Complex => {
+  const iz = mul(I, a);
+  return div(add(exp(iz), exp(neg(iz))), c(2, 0));
+};
+
 export const sqrt = (a: Complex): Complex => {
   const r = abs(a);
   if (r === 0) return c(0);

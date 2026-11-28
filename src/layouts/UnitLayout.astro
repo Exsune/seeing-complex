@@ -29,7 +29,7 @@ const prev = index > 0 ? units[index - 1] : undefined;
 const next = index >= 0 && index < units.length - 1 ? units[index + 1] : undefined;
 
 const number = String(unit.data.order).padStart(2, "0");
-const active = unit.data.order === 0 ? "guide" : unit.data.order === 1 ? "unit-1" : "";
+const active = unit.data.order === 0 ? "guide" : "units";
 ---
 
 <BaseLayout title={unit.data.title} description={unit.data.lede} active={active}>

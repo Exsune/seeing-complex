@@ -4,6 +4,7 @@ import {
   add,
   arg,
   c,
+  cos,
   div,
   formatComplex,
   formatPolar,
@@ -11,9 +12,11 @@ import {
   mul,
   nthRoots,
   principalLog,
+  sin,
   sub,
   type Complex,
 } from "../../src/lib/complex";
+import { functionPresets } from "../../src/lib/functions";
 
 describe("complex arithmetic", () => {
   it("adds and subtracts", () => {
@@ -68,6 +71,40 @@ describe("roots and logs", () => {
     const value = principalLog(c(0, -1));
     expect(value.re).toBeCloseTo(0);
     expect(value.im).toBeCloseTo(-Math.PI / 2);
+  });
+});
+
+describe("elementary functions", () => {
+  it("computes sin and cos at real and imaginary points", () => {
+    expect(sin(c(0, 0)).re).toBeCloseTo(0);
+    expect(sin(c(0, 0)).im).toBeCloseTo(0);
+    expect(cos(c(0, 0)).re).toBeCloseTo(1);
+    expect(sin(c(0, 0)).im).toBeCloseTo(0);
+    expect(sin(c(0, 1)).re).toBeCloseTo(0);
+    expect(sin(c(0, 1)).im).toBeCloseTo(Math.sinh(1));
+  });
+});
+
+describe("function presets", () => {
+  it("maps z^2 and its derivative", () => {
+    const preset = functionPresets.z2;
+    const value = preset.map(c(1, 1));
+    expect(value.re).toBeCloseTo(0);
+    expect(value.im).toBeCloseTo(2);
+    const derivative = preset.derivative?.(c(1, 1));
+    expect(derivative?.re).toBeCloseTo(2);
+    expect(derivative?.im).toBeCloseTo(2);
+  });
+
+  it("maps the Möbius preset at zero", () => {
+    const value = functionPresets.mobius.map(c(0, 0));
+    expect(value.re).toBeCloseTo(-1);
+    expect(value.im).toBeCloseTo(0);
+  });
+
+  it("marks conjugation and |z|^2 as non-analytic", () => {
+    expect(functionPresets.conj.analytic).toBe(false);
+    expect(functionPresets.mod2.analytic).toBe(false);
   });
 });
 
