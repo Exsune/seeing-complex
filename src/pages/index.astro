@@ -18,8 +18,8 @@ const unitCount = roadmap.filter(
         <span class="display-line display-line--accent">复变</span>
       </h1>
       <p class="hero-lede">
-        不是刷题网站，也不是动画画廊。是一本可以动手操作的复变函数教材：
-        拖动一个点，旋转一个曲面，追踪一条围道，让公式在平面上发生。
+        复变函数常常是“会算，但看不见”。这里把每个概念做成能动手的实验：
+        拖一个点，转一个曲面，沿着围道走一圈。公式在平面上发生，理解也就跟着发生。
       </p>
       <div class="hero-actions">
         <a class="btn" href={withBase("/units/guide/")}>从导览开始</a>
@@ -47,7 +47,7 @@ const unitCount = roadmap.filter(
         <h2 class="section-title">按单元，慢慢看见。</h2>
       </div>
       <p class="section-note">
-        10 个单元已全部开放。每个单元都可以独立阅读，但建议从第 1 单元开始，按顺序走。
+        十个单元都在这里。可以按顺序走，也可以从最想看的那一章开始。
       </p>
     </div>
 
@@ -60,46 +60,30 @@ const unitCount = roadmap.filter(
     <div class="section-head">
       <div>
         <p class="eyebrow">How to read</p>
-        <h2 class="section-title">先看见，再说清楚。</h2>
+        <h2 class="section-title">读不懂的时候，先回到图上。</h2>
       </div>
       <p class="section-note">
-        每个单元由正文、例题、证明和实验组成。没有练习题，也不打分；你需要做的是观察、追问、回到定义。
+        每个单元有正文、例题、证明和实验。你可以按顺序读，也可以跳着看；卡住的时候，先拖一拖图，再回来看定义。
       </p>
     </div>
 
     <div class="read-grid">
       <article class="read-card">
         <span class="read-card__num">01 / READ</span>
-        <h3>读一段，停一下</h3>
-        <p>看到定义先问：它在平面上是什么？看到定理先看条件：去掉哪个条件会坏？</p>
+        <h3>读慢一点</h3>
+        <p>看到定义，先想想它在平面上是什么。看到定理，先看条件：少了哪一条会坏？</p>
       </article>
       <article class="read-card">
         <span class="read-card__num">02 / PLAY</span>
-        <h3>拖动，观察</h3>
-        <p>每个实验都有一句任务。先动手，再回到正文找解释；不要急着记公式。</p>
+        <h3>先去玩</h3>
+        <p>每个实验都有一个小任务。先动手，卡住了再回正文找解释。公式可以晚一点记。</p>
       </article>
       <article class="read-card">
         <span class="read-card__num">03 / PROVE</span>
-        <h3>挑一个证明读完</h3>
-        <p>核心定理给完整证明，其余给证明想法。证明不是装饰，它解释“为什么必须这样”。</p>
+        <h3>读一个证明</h3>
+        <p>核心定理给了完整证明，其余给思路。证明想说的是：为什么只能这样，不能那样。</p>
       </article>
     </div>
   </section>
 
-  <section class="wrap section" id="about">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Design note</p>
-        <h2 class="section-title">Bauhaus 工坊，不是星空背景。</h2>
-      </div>
-      <p class="section-note">
-        纸、墨、朱砂；硬边、细线、非对称网格。3D 是放在工作台上的数学仪器：正交相机、哑光几何、硬阴影。
-        数学数据用连续相位色环，不把连续信息压成三原色。
-      </p>
-    </div>
-    <p>
-      <a class="btn btn--ghost" href={withBase("/about/")}>项目与许可</a>
-      <a class="btn btn--ghost" href={withBase("/references/")}>参考资料</a>
-    </p>
-  </section>
 </BaseLayout>
