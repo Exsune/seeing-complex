@@ -8,7 +8,6 @@ import {
   div,
   formatComplex,
   formatNumber,
-  formatPolar,
   mul,
   nthRoots,
   sub,
@@ -199,6 +198,13 @@ export default function ComplexArithmetic() {
       ctx.lineTo(wp.x, wp.y);
       ctx.stroke();
 
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(origin.x, origin.y);
+      ctx.lineTo(rp.x, rp.y);
+      ctx.stroke();
+
       if (op === "add" || op === "sub") {
         ctx.strokeStyle = "rgba(211,52,27,0.45)";
         ctx.setLineDash([5, 5]);
@@ -383,8 +389,12 @@ export default function ComplexArithmetic() {
                   <span>{op === "div" && abs(w) === 0 ? "未定义" : formatComplex(result)}</span>
                 </div>
                 <div>
-                  <span>z 极坐标</span>
-                  <span>{formatPolar(z)}</span>
+                  <span>|z|</span>
+                  <span>{formatNumber(abs(z), 2)}</span>
+                </div>
+                <div>
+                  <span>arg z</span>
+                  <span>{formatNumber(arg(z), 2)} rad</span>
                 </div>
               </>
             ) : (

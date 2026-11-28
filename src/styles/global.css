@@ -1084,14 +1084,25 @@ input[type="range"] {
 }
 
 .readout div {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  align-items: baseline;
   gap: 0.6rem;
 }
 
+.readout span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .readout span:last-child {
+  min-width: 0;
   text-align: right;
   color: var(--accent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .lab-observations {
