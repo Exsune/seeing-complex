@@ -1,0 +1,166 @@
+---
+title: "共形映射"
+subtitle: "Geometry Preserved"
+order: 8
+slug: "conformal-mapping"
+lede: "解析函数在导数非零处保持角度。Möbius 变换把圆映成圆，Joukowski 变换把圆变成翼型。"
+status: "published"
+objectives:
+  - "理解共形映射的几何意义"
+  - "掌握 Möbius 变换的圆到圆性质与交比"
+  - "知道初等函数与 Joukowski 变换的映射效果"
+  - "理解 Riemann 映射定理的定位"
+prerequisites:
+  - "第 3 单元：解析函数"
+  - "第 7 单元：留数"
+labs:
+  - "mobius-transform"
+updated: "2026-11-28"
+---
+
+import Definition from "../../components/content/Definition.astro";
+import Theorem from "../../components/content/Theorem.astro";
+import Proof from "../../components/content/Proof.astro";
+import Example from "../../components/content/Example.astro";
+import Insight from "../../components/content/Insight.astro";
+import MobiusLab from "../../components/labs/MobiusLab.tsx";
+import { withBase } from "../../lib/paths";
+
+复变函数不只是“把点搬来搬去”。解析函数在导数非零的地方还会保持角度，这让它成为几何上非常特殊的映射。
+
+这一单元的主角是 Möbius 变换：它把圆和直线统一处理，把区域之间的映射变成代数问题。
+
+## 8.1 共形性
+
+<Definition title="共形映射" english="conformal mapping">
+若映射 $f$ 在 $z_0$ 的邻域内保持两条曲线之间的夹角（大小与方向），则称 $f$ 在 $z_0$ 共形。若 $f$ 在区域 $D$ 内每一点共形，则称 $f$ 是 $D$ 内的共形映射。
+</Definition>
+
+若 $f$ 解析且 $f'(z_0)\ne0$，则 $f$ 在 $z_0$ 共形。原因是局部线性化
+
+$$
+f(z)\approx f(z_0)+f'(z_0)(z-z_0)
+$$
+
+是一个复数乘法：旋转 $\arg f'(z_0)$，缩放 $|f'(z_0)|$，不改变夹角。
+
+<Theorem title="解析 ⇒ 共形">
+若 $f$ 在区域 $D$ 内解析且 $f'(z)\ne0$，则 $f$ 在 $D$ 内共形。
+</Theorem>
+
+<Proof title="证明">
+在 $z_0$ 处，$f$ 的局部线性化是乘以非零复数 $f'(z_0)$。复数乘法对应旋转 + 缩放，保持任意两条曲线切向量之间的夹角。因此 $f$ 在 $z_0$ 共形。
+</Proof>
+
+<MobiusLab client:visible />
+
+## 8.2 Möbius 变换
+
+<Definition title="Möbius 变换" english="Möbius transformation">
+形如
+
+$$
+f(z)=\frac{az+b}{cz+d},\qquad ad-bc\ne0
+$$
+
+的映射称为 Möbius 变换（分式线性变换）。它在扩充复平面 $\widehat{\mathbb C}$ 上是一个双射。
+</Definition>
+
+导数：
+
+$$
+f'(z)=\frac{ad-bc}{(cz+d)^2}\ne0.
+$$
+
+所以 Möbius 变换在 $cz+d\ne0$ 的地方共形。条件 $ad-bc\ne0$ 保证它不是常数映射。
+
+Möbius 变换可以分解为四种基本操作：
+
+- 平移 $z\mapsto z+b$
+- 旋转/缩放 $z\mapsto az$
+- 反演 $z\mapsto 1/z$
+- 仿射组合
+
+<Example title="例 8.1" level="基础">
+把单位圆盘映到上半平面的标准 Möbius 变换是
+
+$$
+w=i\frac{1+z}{1-z}.
+$$
+
+验证：$z=0\mapsto i$，$z=1\mapsto\infty$，$z=-1\mapsto0$。单位圆边界被映成实轴。
+</Example>
+
+## 8.3 圆到圆与交比
+
+<Theorem title="Möbius 变换保广义圆">
+Möbius 变换把广义圆（圆或直线）映成广义圆。也就是说，圆可以映成圆，也可以映成直线；直线可以看成过无穷远点的圆。
+</Theorem>
+
+这解释了为什么 Möbius 变换在共形映射里这么好用：区域边界通常由圆和直线组成，变换后仍然是圆和直线。
+
+<Definition title="交比" english="cross ratio">
+四个点的交比定义为
+
+$$
+(z_1,z_2;z_3,z_4)=\frac{(z_1-z_3)(z_2-z_4)}{(z_1-z_4)(z_2-z_3)}.
+$$
+
+Möbius 变换保持交比。
+</Definition>
+
+交比是 Möbius 变换的“不变量”。给定三点的像，第四点的像就被交比确定。
+
+## 8.4 初等映射
+
+几个常用的共形映射：
+
+- $z\mapsto z^2$：把角域的角度加倍；
+- $z\mapsto e^z$：把水平带映成角扇区；
+- $z\mapsto \log z$：把角扇区映成水平带；
+- $z\mapsto z+1/z$：Joukowski 变换，把圆映成椭圆或翼型。
+
+这些映射可以组合起来，把复杂区域一步步化成标准区域（圆盘或上半平面）。
+
+<Example title="例 8.2" level="基础">
+$z\mapsto z^2$ 把第一象限映到哪里？
+
+**解：**  
+第一象限的辐角范围是 $0\lt\arg z\lt\pi/2$。平方后辐角加倍，变成 $0\lt\arg w\lt\pi$，即上半平面。
+</Example>
+
+## 8.5 Joukowski 变换
+
+$$
+J(z)=z+\frac1z
+$$
+
+把单位圆 $|z|=1$ 映成线段 $[-2,2]$；把稍微偏移的圆映成类似机翼的曲线。这就是 Joukowski 翼型的基本思想：先在圆上做共形映射，再把圆变成翼型，从而把绕翼型的流动化成绕圆的流动。
+
+<Insight title="为什么工程师喜欢共形映射">
+飞机机翼周围的流体、电容器的电场、热传导的稳态温度，都可以用调和函数描述。共形映射把复杂边界变成简单边界，而保持调和方程不变。于是“解一个复杂区域上的问题”变成“解圆盘/上半平面上的问题，再映射回去”。
+</Insight>
+
+## 8.6 Riemann 映射定理
+
+<Theorem title="Riemann 映射定理">
+设 $D$ 是复平面上一个非空的、单连通的、真子区域。则存在共形映射 $f:D\to\mathbb D$，把 $D$ 双射到单位圆盘。若再指定 $z_0\in D$ 与 $f(z_0)=0$、$f'(z_0)\gt0$，则 $f$ 唯一。
+</Theorem>
+
+这个定理说明：**所有单连通区域在共形意义下都一样。** 但定理只保证存在，不给出显式公式；实际计算仍要靠具体映射。
+
+## 8.7 小结
+
+- 解析且导数非零 ⇒ 共形。
+- Möbius 变换把广义圆映成广义圆，保持交比。
+- 初等映射可以组合，把区域化成标准区域。
+- Joukowski 变换把圆变成翼型。
+- Riemann 映射定理保证单连通区域都能共形映到圆盘。
+
+下一单元，我们会把这些几何工具用于调和函数、流体与静电场。
+
+## 参考
+
+- Beck, Marchesi, Pixton, Sabalka, *A First Course in Complex Analysis*, v1.6, 2025, CC BY 4.0。
+- Howell & Mathews, *Complex Analysis*, 2024, CC BY 4.0。
+- 术语见<a href={withBase("/glossary/")}>术语表</a>。

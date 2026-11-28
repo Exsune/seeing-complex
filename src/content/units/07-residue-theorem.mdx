@@ -1,0 +1,207 @@
+---
+title: "留数"
+subtitle: "The Residue Theorem"
+order: 7
+slug: "residue-theorem"
+lede: "围道可以缩成围绕奇点的小圈，积分只留下一个系数。留数定理把复积分变成代数计算。"
+status: "published"
+objectives:
+  - "理解留数的定义与计算方法"
+  - "掌握留数定理及其在实积分中的应用"
+  - "知道辐角原理与 Rouché 定理"
+  - "能判断用上半平面围道计算实积分的条件"
+prerequisites:
+  - "第 5 单元：复积分"
+  - "第 6 单元：级数与奇点"
+labs:
+  - "real-integral"
+  - "cauchy-deform"
+updated: "2026-11-28"
+---
+
+import Definition from "../../components/content/Definition.astro";
+import Theorem from "../../components/content/Theorem.astro";
+import Proof from "../../components/content/Proof.astro";
+import Example from "../../components/content/Example.astro";
+import RealIntegral from "../../components/labs/RealIntegral.tsx";
+import CauchyDeform from "../../components/labs/CauchyDeform.tsx";
+import { withBase } from "../../lib/paths";
+
+第 6 单元把奇点分成了三类。这一单元只取 Laurent 展开中的一个系数 $a_{-1}$，就足以计算一大类围道积分。
+
+留数的美妙之处在于：**复杂的路径积分，最后只取决于围道里的几个点。**
+
+## 7.1 留数
+
+<Definition title="留数" english="residue">
+设 $z_0$ 是 $f$ 的孤立奇点，Laurent 展开为
+
+$$
+f(z)=\sum_{n=-\infty}^{\infty}a_n(z-z_0)^n.
+$$
+
+称 $a_{-1}$ 为 $f$ 在 $z_0$ 的留数，记作 $\operatorname{Res}(f,z_0)$。
+</Definition>
+
+为什么偏偏是 $a_{-1}$？因为
+
+$$
+\oint_{|z-z_0|=r}(z-z_0)^n\,dz=
+\begin{cases}
+2\pi i, & n=-1,\\
+0, & n\ne-1.
+\end{cases}
+$$
+
+其他幂次绕一圈都抵消了，只有 $1/(z-z_0)$ 留下来。
+
+## 7.2 留数定理
+
+<Theorem title="留数定理">
+设 $f$ 在简单闭围道 $\gamma$ 内部除有限个孤立奇点 $z_1,\ldots,z_n$ 外解析，在边界上也解析。则
+
+$$
+\oint_\gamma f(z)\,dz=2\pi i\sum_{k=1}^n\operatorname{Res}(f,z_k).
+$$
+</Theorem>
+
+<Proof title="证明">
+围绕每个奇点 $z_k$ 取一个足够小的圆 $C_k$，使这些小圆互不相交且都在 $\gamma$ 内。由多连通区域的 Cauchy 定理，
+
+$$
+\oint_\gamma f\,dz=\sum_{k=1}^n\oint_{C_k}f\,dz.
+$$
+
+在 $C_k$ 上把 $f$ 展开成 Laurent 级数，逐项积分。除 $a_{-1}$ 项外，所有项的积分都为 0，而 $a_{-1}$ 项积分为 $2\pi i\,a_{-1}$。因此每条小圆贡献 $2\pi i\operatorname{Res}(f,z_k)$。
+</Proof>
+
+<CauchyDeform client:visible />
+
+## 7.3 留数的计算
+
+对简单极点：
+
+$$
+\operatorname{Res}(f,z_0)=\lim_{z\to z_0}(z-z_0)f(z).
+$$
+
+对 $m$ 阶极点：
+
+$$
+\operatorname{Res}(f,z_0)=\frac{1}{(m-1)!}\lim_{z\to z_0}\frac{d^{m-1}}{dz^{m-1}}\left[(z-z_0)^mf(z)\right].
+$$
+
+如果 $f=P/Q$，$P(z_0)\ne0$，$Q(z_0)=0$，$Q'(z_0)\ne0$，则
+
+$$
+\operatorname{Res}(f,z_0)=\frac{P(z_0)}{Q'(z_0)}.
+$$
+
+<Example title="例 7.1" level="基础">
+求 $f(z)=\dfrac{1}{z^2+1}$ 在 $z=i$ 的留数。
+
+**解：**  
+$z=i$ 是简单极点，且
+
+$$
+\operatorname{Res}(f,i)=\lim_{z\to i}(z-i)\frac{1}{(z-i)(z+i)}=\frac{1}{2i}=-\frac{i}{2}.
+$$
+
+也可用 $P/Q'$：$Q'=2z$，$Q'(i)=2i$，所以留数 $1/(2i)$。
+</Example>
+
+<Example title="例 7.2" level="基础">
+求 $f(z)=\dfrac{e^{1/z}}{z}$ 在 $0$ 的留数。
+
+**解：**
+
+$$
+e^{1/z}=1+\frac{1}{z}+\frac{1}{2!z^2}+\cdots,
+$$
+
+所以
+
+$$
+\frac{e^{1/z}}{z}=\frac{1}{z}+1+\frac{1}{2!z}+\cdots.
+$$
+
+$1/z$ 的系数是 $1+1/2!=3/2$，因此 $\operatorname{Res}(f,0)=3/2$。
+</Example>
+
+## 7.4 用留数计算实积分
+
+最常用的围道是“实轴 + 上半大圆弧”。若 $f$ 在上半平面除有限个极点外解析，且当 $|z|\to\infty$ 时 $|f(z)|\to0$ 足够快，则
+
+$$
+\int_{-\infty}^{\infty}f(x)\,dx=2\pi i\sum_{\operatorname{Im}z_k>0}\operatorname{Res}(f,z_k).
+$$
+
+<RealIntegral client:visible />
+
+<Example title="例 7.3" level="基础">
+计算 $\displaystyle\int_{-\infty}^{\infty}\frac{dx}{1+x^2}$。
+
+**解：**  
+上半平面极点为 $i$，留数 $-i/2$。因此
+
+$$
+\int_{-\infty}^{\infty}\frac{dx}{1+x^2}=2\pi i\left(-\frac{i}{2}\right)=\pi.
+$$
+</Example>
+
+对含 $\cos ax$ 或 $\sin ax$ 的积分，常把 $f(x)$ 换成 $f(z)e^{iaz}$，用 Jordan 引理控制上半圆弧。例如
+
+$$
+\int_{-\infty}^{\infty}\frac{\cos x}{1+x^2}\,dx=\frac{\pi}{e}.
+$$
+
+## 7.5 辐角原理
+
+<Theorem title="辐角原理">
+设 $f$ 在简单闭围道 $\gamma$ 内部除有限个极点外解析，在边界上无零点也无极点。则
+
+$$
+\frac{1}{2\pi i}\oint_\gamma\frac{f'(z)}{f(z)}\,dz=Z-P,
+$$
+
+其中 $Z$ 是围道内零点数，$P$ 是极点数，均计重数。
+</Theorem>
+
+直观上，$f' / f$ 的积分数的是 $f(\gamma)$ 绕原点转了多少圈。零点贡献正圈，极点贡献负圈。
+
+## 7.6 Rouché 定理
+
+<Theorem title="Rouché 定理">
+设 $f,g$ 在简单闭围道 $\gamma$ 内部及边界上解析，且在 $\gamma$ 上
+
+$$
+|g(z)|\lt |f(z)|.
+$$
+
+则 $f$ 与 $f+g$ 在 $\gamma$ 内部有相同个数的零点（计重数）。
+</Theorem>
+
+Rouché 定理常用于证明方程在某个区域内有多少根，而不需要真的解方程。
+
+<Example title="例 7.4" level="进阶">
+证明 $z^4+3z^2+1$ 在单位圆内有 2 个零点。
+
+**解：**  
+在 $|z|=1$ 上，$|3z^2|=3$，而 $|z^4+1|\le2\lt3$。取 $f=3z^2$，$g=z^4+1$，则 $|g|\lt|f|$。$f$ 在单位圆内有 2 个零点（$z=0$ 二阶），所以原式在单位圆内也有 2 个零点。
+</Example>
+
+## 7.7 小结
+
+- 留数是 Laurent 展开中 $a_{-1}$。
+- 留数定理把围道积分变成留数求和。
+- 实积分可以通过上半平面围道 + 留数计算。
+- 辐角原理数的是零点减极点。
+- Rouché 定理用“主导项”判断零点个数。
+
+下一阶段，我们会把这些工具用到共形映射与调和函数。
+
+## 参考
+
+- Beck, Marchesi, Pixton, Sabalka, *A First Course in Complex Analysis*, v1.6, 2025, CC BY 4.0。
+- Howell & Mathews, *Complex Analysis*, 2024, CC BY 4.0。
+- 术语见<a href={withBase("/glossary/")}>术语表</a>。

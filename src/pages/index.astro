@@ -4,7 +4,9 @@ import UnitCard from "../components/UnitCard.astro";
 import { roadmap } from "../data/roadmap";
 import { withBase } from "../lib/paths";
 
-const publishedCount = roadmap.filter((unit) => unit.status === "published").length;
+const unitCount = roadmap.filter(
+  (unit) => unit.status === "published" && unit.order !== "00",
+).length;
 ---
 
 <BaseLayout active="home">
@@ -24,7 +26,7 @@ const publishedCount = roadmap.filter((unit) => unit.status === "published").len
         <a class="btn btn--ghost" href={withBase("/units/complex-plane/")}>第 1 单元</a>
       </div>
       <p class="hero-note">
-        {publishedCount} 个单元可读 · 12 个交互实验 · 手机 / 平板 / 桌面
+        {unitCount} 个单元 + 导览 · 16 个交互实验 · 手机 / 平板 / 桌面
       </p>
     </div>
 
@@ -45,7 +47,7 @@ const publishedCount = roadmap.filter((unit) => unit.status === "published").len
         <h2 class="section-title">按单元，慢慢看见。</h2>
       </div>
       <p class="section-note">
-        首版做第 1–6 单元；第 7–10 单元在第二阶段补齐。每个单元都可以独立阅读，但建议按顺序走。
+        10 个单元已全部开放。每个单元都可以独立阅读，但建议从第 1 单元开始，按顺序走。
       </p>
     </div>
 

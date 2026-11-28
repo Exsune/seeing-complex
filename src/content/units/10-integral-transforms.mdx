@@ -1,0 +1,200 @@
+---
+title: "积分变换"
+subtitle: "Fourier and Laplace"
+order: 10
+slug: "integral-transforms"
+lede: "Fourier 与 Laplace 变换把函数搬到频率/复频率空间。收敛域与极点，决定了变换能不能取、系统稳不稳定。"
+status: "published"
+objectives:
+  - "理解 Fourier 变换与逆变换"
+  - "理解 Laplace 变换、收敛域与极点"
+  - "知道 Fourier 是 Laplace 在虚轴上的取值"
+  - "能用极点位置判断系统稳定性"
+prerequisites:
+  - "第 5 单元：复积分"
+  - "第 7 单元：留数"
+  - "第 9 单元：调和函数"
+labs:
+  - "laplace-roc"
+updated: "2026-11-28"
+---
+
+import Definition from "../../components/content/Definition.astro";
+import Theorem from "../../components/content/Theorem.astro";
+import Proof from "../../components/content/Proof.astro";
+import Example from "../../components/content/Example.astro";
+import Insight from "../../components/content/Insight.astro";
+import LaplaceROC from "../../components/labs/LaplaceROC.tsx";
+import { withBase } from "../../lib/paths";
+
+复变函数不只服务于“纯数学”。工程里最常见的 Fourier 与 Laplace 变换，本质上都是复平面上的积分。
+
+这一单元不追求变换表，而是把三件事说清楚：
+
+- 变换把函数搬到另一个空间；
+- Laplace 变换有收敛域；
+- 极点位置决定系统行为。
+
+## 10.1 Fourier 变换
+
+<Definition title="Fourier 变换" english="Fourier transform">
+对足够好的函数 $f:\mathbb R\to\mathbb C$，定义
+
+$$
+\widehat f(\omega)=\int_{-\infty}^{\infty}f(t)e^{-i\omega t}\,dt.
+$$
+
+逆变换为
+
+$$
+f(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}\widehat f(\omega)e^{i\omega t}\,d\omega.
+$$
+</Definition>
+
+Fourier 变换把时间信号拆成不同频率的复指数。$|\widehat f(\omega)|$ 是频率 $\omega$ 的振幅，$\arg\widehat f(\omega)$ 是相位。
+
+<Example title="例 10.1" level="基础">
+求 $f(t)=e^{-|t|}$ 的 Fourier 变换。
+
+**解：**
+
+$$
+\widehat f(\omega)=\int_{-\infty}^{0}e^{t(1-i\omega)}\,dt+\int_0^{\infty}e^{-t(1+i\omega)}\,dt
+=\frac{1}{1-i\omega}+\frac{1}{1+i\omega}
+=\frac{2}{1+\omega^2}.
+$$
+</Example>
+
+## 10.2 Laplace 变换
+
+<Definition title="Laplace 变换" english="Laplace transform">
+对定义在 $t\ge0$ 的函数 $f$，定义
+
+$$
+F(s)=\int_0^\infty f(t)e^{-st}\,dt,\qquad s=\sigma+i\omega.
+$$
+
+使积分收敛的 $s$ 的集合称为收敛域（ROC）。
+</Definition>
+
+Laplace 变换比 Fourier 多了一个实部 $\sigma$：$e^{-st}=e^{-\sigma t}e^{-i\omega t}$。这个衰减因子让很多不满足 Fourier 条件的函数也能变换。
+
+<Example title="例 10.2" level="基础">
+求 $f(t)=e^{-at}$（$t\ge0$）的 Laplace 变换。
+
+**解：**
+
+$$
+F(s)=\int_0^\infty e^{-(s+a)t}\,dt=\frac{1}{s+a},
+\qquad \operatorname{Re}s\gt -a.
+$$
+
+极点在 $s=-a$，收敛域在极点右侧。
+</Example>
+
+## 10.3 收敛域与极点
+
+Laplace 变换的收敛域通常是一个右半平面：
+
+$$
+\operatorname{Re}s\gt\sigma_0,
+$$
+
+其中 $\sigma_0$ 由最右侧的极点决定。极点位置与 ROC 一起，才完整描述一个信号/系统。
+
+<LaplaceROC client:visible />
+
+<Example title="例 10.3" level="基础">
+$F(s)=\dfrac{1}{(s+1)(s+2)}$ 的极点和 ROC 是什么？
+
+**解：**  
+极点在 $s=-1,-2$。最右极点是 $-1$，所以 ROC 是
+
+$$
+\operatorname{Re}s\gt -1.
+$$
+
+两个极点都在左半平面，系统稳定。
+</Example>
+
+## 10.4 Fourier 与 Laplace 的关系
+
+若 ROC 包含虚轴 $\operatorname{Re}s=0$，则
+
+$$
+F(i\omega)=\int_0^\infty f(t)e^{-i\omega t}\,dt
+$$
+
+就是 $f$ 的 Fourier 变换（在 $t\ge0$ 上）。
+
+因此：
+
+- Laplace 是“带衰减因子的 Fourier”；
+- Fourier 是 Laplace 在虚轴上的切片；
+- ROC 不含虚轴时，Fourier 变换不存在（或需要广义函数）。
+
+<Insight title="为什么工程课先学 Laplace">
+因为 ROC 和极点把“能不能变换”“稳不稳定”“因果不因果”都说清楚了。Fourier 只看虚轴，遇到发散信号就无能为力；Laplace 用 $\sigma$ 把收敛性变成几何条件。
+</Insight>
+
+## 10.5 常用性质
+
+<Theorem title="Laplace 变换的微分性质">
+若 $\mathcal L\{f\}=F(s)$，则
+
+$$
+\mathcal L\{f'\}=sF(s)-f(0).
+$$
+
+高阶导数类似：
+
+$$
+\mathcal L\{f^{(n)}\}=s^nF(s)-s^{n-1}f(0)-\cdots-f^{(n-1)}(0).
+$$
+</Theorem>
+
+<Proof title="证明">
+由分部积分：
+
+$$
+\int_0^\infty f'(t)e^{-st}\,dt
+=\left[f(t)e^{-st}\right]_0^\infty
++s\int_0^\infty f(t)e^{-st}\,dt
+=-f(0)+sF(s).
+$$
+
+在 ROC 内，边界项在 $t\to\infty$ 时消失。
+</Proof>
+
+这条性质把微分方程变成代数方程，是 Laplace 变换在工程里最重要的用途。
+
+## 10.6 例题与小结
+
+<Example title="例 10.4" level="基础">
+用 Laplace 变换解 $y'+y=0$，$y(0)=1$。
+
+**解：**  
+设 $Y(s)=\mathcal L\{y\}$。由微分性质，
+
+$$
+sY(s)-1+Y(s)=0.
+$$
+
+所以
+
+$$
+Y(s)=\frac{1}{s+1},\qquad y(t)=e^{-t}.
+$$
+</Example>
+
+- Fourier 变换把信号拆成频率。
+- Laplace 变换多了实部 $\sigma$，因此有收敛域。
+- 极点位置 + ROC 决定稳定性与因果性。
+- Fourier 是 Laplace 在虚轴上的切片。
+- 微分性质把微分方程变成代数方程。
+
+## 参考
+
+- Beck, Marchesi, Pixton, Sabalka, *A First Course in Complex Analysis*, v1.6, 2025, CC BY 4.0。
+- Howell & Mathews, *Complex Analysis*, 2024, CC BY 4.0。
+- 术语见<a href={withBase("/glossary/")}>术语表</a>。
