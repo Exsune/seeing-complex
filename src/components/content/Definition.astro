@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  english?: string;
+}
+
+const { title, english } = Astro.props;
+---
+
+<aside class="definition">
+  <p class="box-label">
+    <strong>{title}</strong>
+    {english && <em>{english}</em>}
+  </p>
+  <slot />
+</aside>

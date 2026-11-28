@@ -1,0 +1,15 @@
+---
+interface Props {
+  title?: string;
+  open?: boolean;
+}
+
+const { title = "证明", open = false } = Astro.props;
+---
+
+<details class="proof" open={open}>
+  <summary>{title}</summary>
+  <div class="proof__body">
+    <slot />
+  </div>
+</details>

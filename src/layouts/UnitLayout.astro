@@ -1,0 +1,86 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+import BaseLayout from "./BaseLayout.astro";
+import UnitSidebar from "../components/UnitSidebar.astro";
+import ReadingProgress from "../components/ReadingProgress.astro";
+import UnitCompleteButton from "../components/UnitCompleteButton.astro";
+import UnitBookmarkButton from "../components/UnitBookmarkButton.astro";
+import { withBase } from "../lib/paths";
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  unit: CollectionEntry<"units">;
+  headings: Heading[];
+}
+
+const { unit, headings } = Astro.props;
+const units = (await getCollection("units"))
+  .filter((entry) => entry.data.status === "published")
+  .sort((a, b) => a.data.order - b.data.order);
+
+const index = units.findIndex((entry) => entry.data.slug === unit.data.slug);
+const prev = index > 0 ? units[index - 1] : undefined;
+const next = index >= 0 && index < units.length - 1 ? units[index + 1] : undefined;
+
+const number = String(unit.data.order).padStart(2, "0");
+const active = unit.data.order === 0 ? "guide" : unit.data.order === 1 ? "unit-1" : "";
+---
+
+<BaseLayout title={unit.data.title} description={unit.data.lede} active={active}>
+  <ReadingProgress unitSlug={unit.data.slug} />
+  <div class="unit-layout">
+    <UnitSidebar unit={unit} headings={headings} />
+
+    <article class="unit-main">
+      <header class="unit-hero">
+        <p class="unit-number">UNIT {number} · {unit.data.subtitle}</p>
+        <h1 class="unit-title">{unit.data.title}</h1>
+        <p class="unit-lede">{unit.data.lede}</p>
+
+        {unit.data.objectives.length > 0 && (
+          <div class="unit-objectives">
+            <p>读完这一单元，你应该能</p>
+            <ul>
+              {unit.data.objectives.map((objective) => <li>{objective}</li>)}
+            </ul>
+          </div>
+        )}
+
+        {unit.data.prerequisites.length > 0 && (
+          <p class="unit-subtitle" style="margin-top:1rem">
+            先修：{unit.data.prerequisites.join(" · ")}
+          </p>
+        )}
+      </header>
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      <footer class="unit-footer">
+        <div class="pager">
+          {prev && (
+            <a href={withBase(`/units/${prev.data.slug}/`)}>
+              ← {String(prev.data.order).padStart(2, "0")} · {prev.data.title}
+            </a>
+          )}
+          {next && (
+            <a href={withBase(`/units/${next.data.slug}/`)}>
+              {String(next.data.order).padStart(2, "0")} · {next.data.title} →
+            </a>
+          )}
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <UnitBookmarkButton unitSlug={unit.data.slug} />
+          <UnitCompleteButton unitSlug={unit.data.slug} />
+        </div>
+      </footer>
+    </article>
+  </div>
+</BaseLayout>

@@ -1,0 +1,103 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import UnitCard from "../components/UnitCard.astro";
+import { roadmap } from "../data/roadmap";
+import { withBase } from "../lib/paths";
+
+const publishedCount = roadmap.filter((unit) => unit.status === "published").length;
+---
+
+<BaseLayout active="home">
+  <section class="wrap home-hero">
+    <div class="home-hero__copy">
+      <p class="eyebrow">A visual textbook · 复变函数</p>
+      <h1 class="display">
+        <span class="display-line">看见</span>
+        <span class="display-line display-line--accent">复变</span>
+      </h1>
+      <p class="hero-lede">
+        不是刷题网站，也不是动画画廊。是一本可以动手操作的复变函数教材：
+        拖动一个点，旋转一个曲面，追踪一条围道，让公式在平面上发生。
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href={withBase("/units/guide/")}>从导览开始</a>
+        <a class="btn btn--ghost" href={withBase("/units/complex-plane/")}>第 1 单元</a>
+      </div>
+      <p class="hero-note">
+        {publishedCount} 个单元可读 · 12 个交互实验 · 0 道练习题 · 手机 / 平板 / 桌面
+      </p>
+    </div>
+
+    <div class="bauhaus-stage" aria-hidden="true">
+      <div class="stage-grid"></div>
+      <div class="stage-sphere"></div>
+      <div class="stage-plate"></div>
+      <div class="stage-triangle"></div>
+      <div class="stage-bar"></div>
+      <div class="stage-label">z ↦ f(z)</div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="units">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Table of contents</p>
+        <h2 class="section-title">按单元，慢慢看见。</h2>
+      </div>
+      <p class="section-note">
+        首版做第 1–6 单元；第 7–10 单元在第二阶段补齐。每个单元都可以独立阅读，但建议按顺序走。
+      </p>
+    </div>
+
+    <div class="unit-grid">
+      {roadmap.map((unit) => <UnitCard unit={unit} />)}
+    </div>
+  </section>
+
+  <section class="wrap section" id="how">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">How to read</p>
+        <h2 class="section-title">先看见，再说清楚。</h2>
+      </div>
+      <p class="section-note">
+        每个单元由正文、例题、证明和实验组成。没有练习题，也不打分；你需要做的是观察、追问、回到定义。
+      </p>
+    </div>
+
+    <div class="read-grid">
+      <article class="read-card">
+        <span class="read-card__num">01 / READ</span>
+        <h3>读一段，停一下</h3>
+        <p>看到定义先问：它在平面上是什么？看到定理先看条件：去掉哪个条件会坏？</p>
+      </article>
+      <article class="read-card">
+        <span class="read-card__num">02 / PLAY</span>
+        <h3>拖动，观察</h3>
+        <p>每个实验都有一句任务。先动手，再回到正文找解释；不要急着记公式。</p>
+      </article>
+      <article class="read-card">
+        <span class="read-card__num">03 / PROVE</span>
+        <h3>挑一个证明读完</h3>
+        <p>核心定理给完整证明，其余给证明想法。证明不是装饰，它解释“为什么必须这样”。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="about">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Design note</p>
+        <h2 class="section-title">Bauhaus 工坊，不是星空背景。</h2>
+      </div>
+      <p class="section-note">
+        纸、墨、朱砂；硬边、细线、非对称网格。3D 是放在工作台上的数学仪器：正交相机、哑光几何、硬阴影。
+        数学数据用连续相位色环，不把连续信息压成三原色。
+      </p>
+    </div>
+    <p>
+      <a class="btn btn--ghost" href={withBase("/about/")}>项目与许可</a>
+      <a class="btn btn--ghost" href={withBase("/references/")}>参考资料</a>
+    </p>
+  </section>
+</BaseLayout>

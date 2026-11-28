@@ -1,0 +1,47 @@
+---
+interface Props {
+  unitSlug: string;
+}
+
+const { unitSlug } = Astro.props;
+---
+
+<button class="bookmark-btn" type="button" data-unit={unitSlug} aria-pressed="false">
+  收藏本单元
+</button>
+
+<script is:inline>
+  (() => {
+    const key = "sc-progress-v1";
+    const read = () => {
+      try {
+        return JSON.parse(localStorage.getItem(key) || "{}");
+      } catch {
+        return {};
+      }
+    };
+    const write = (state) => {
+      try {
+        localStorage.setItem(key, JSON.stringify(state));
+      } catch {}
+    };
+
+    document.querySelectorAll(".bookmark-btn").forEach((button) => {
+      const unit = button.dataset.unit || "";
+      const sync = () => {
+        const state = read();
+        const saved = Array.isArray(state.bookmarks) && state.bookmarks.includes(unit);
+        button.setAttribute("aria-pressed", String(saved));
+        button.textContent = saved ? "已收藏 ★" : "收藏本单元";
+      };
+      button.addEventListener("click", () => {
+        const state = read();
+        const list = Array.isArray(state.bookmarks) ? state.bookmarks : [];
+        state.bookmarks = list.includes(unit) ? list.filter((item) => item !== unit) : [...list, unit];
+        write(state);
+        sync();
+      });
+      sync();
+    });
+  })();
+</script>

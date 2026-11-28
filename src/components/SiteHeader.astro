@@ -1,0 +1,63 @@
+---
+import { withBase } from "../lib/paths";
+
+interface Props {
+  active?: string;
+}
+
+const { active = "" } = Astro.props;
+
+const nav = [
+  { key: "guide", href: "/units/guide/", label: "导览" },
+  { key: "unit-1", href: "/units/complex-plane/", label: "第 1 单元" },
+  { key: "glossary", href: "/glossary/", label: "术语" },
+  { key: "saved", href: "/saved/", label: "收藏" },
+  { key: "references", href: "/references/", label: "参考" },
+];
+---
+
+<header class="site-header">
+  <a class="site-brand" href={withBase("/")} aria-label="看见复变首页">
+    <span class="site-brand__cn">看见复变</span>
+    <span class="site-brand__en">SEEING COMPLEX</span>
+  </a>
+
+  <nav class="site-nav" aria-label="主导航">
+    {nav.map((item) => (
+      <a
+        href={withBase(item.href)}
+        aria-current={active === item.key ? "page" : undefined}
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
+
+  <div class="header-actions">
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换主题">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+    </button>
+    <button
+      id="menu-toggle"
+      class="icon-btn menu-toggle"
+      type="button"
+      aria-label="打开目录"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      ☰
+    </button>
+  </div>
+</header>
+
+<div id="mobile-nav" class="mobile-nav" hidden>
+  <nav aria-label="移动端导航">
+    <ul>
+      {nav.map((item) => (
+        <li>
+          <a href={withBase(item.href)}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>

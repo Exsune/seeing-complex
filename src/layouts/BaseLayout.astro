@@ -1,0 +1,109 @@
+---
+import "@fontsource-variable/jost";
+import "@fontsource-variable/archivo";
+import "@fontsource-variable/space-grotesk";
+import "katex/dist/katex.min.css";
+import "../styles/tokens.css";
+import "../styles/global.css";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { canonical } from "../lib/paths";
+
+interface Props {
+  title?: string;
+  description?: string;
+  active?: string;
+}
+
+const {
+  title = "看见复变",
+  description = "一本分单元、可独立阅读、Bauhaus + 3D 的复变函数可视化教材。",
+  active = "",
+} = Astro.props;
+
+const pageTitle = title === "看见复变" ? title : `${title} · 看见复变`;
+const pageDescription = description;
+const pageUrl = canonical(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="theme-color" content="#f2ede1" />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={pageUrl} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("sc-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const dark = saved === "dark" || (saved !== "light" && prefersDark);
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <SiteHeader active={active} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const toggle = document.getElementById("theme-toggle");
+        const themeIcon = toggle?.querySelector(".theme-icon");
+        const sync = () => {
+          const dark = root.dataset.theme === "dark";
+          if (themeIcon) themeIcon.textContent = dark ? "☀" : "◐";
+          if (toggle) toggle.setAttribute("aria-label", dark ? "切换到浅色主题" : "切换到深色主题");
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#14130f" : "#f2ede1");
+        };
+        sync();
+        toggle?.addEventListener("click", () => {
+          const dark = root.dataset.theme === "dark";
+          root.dataset.theme = dark ? "light" : "dark";
+          try {
+            localStorage.setItem("sc-theme", root.dataset.theme);
+          } catch {}
+          sync();
+        });
+
+        const menuToggle = document.getElementById("menu-toggle");
+        const mobileNav = document.getElementById("mobile-nav");
+        const closeMenu = () => {
+          if (!mobileNav || !menuToggle) return;
+          mobileNav.hidden = true;
+          menuToggle.setAttribute("aria-expanded", "false");
+        };
+        menuToggle?.addEventListener("click", () => {
+          if (!mobileNav || !menuToggle) return;
+          const open = mobileNav.hidden;
+          mobileNav.hidden = !open;
+          menuToggle.setAttribute("aria-expanded", String(open));
+        });
+        mobileNav?.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") closeMenu();
+        });
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 900) closeMenu();
+        });
+      })();
+    </script>
+  </body>
+</html>

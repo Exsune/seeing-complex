@@ -1,0 +1,61 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/paths";
+
+const units = (await getCollection("units"))
+  .filter((entry) => entry.data.status === "published")
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="我的收藏" description="你在看见复变中收藏的单元。" active="saved">
+  <section class="wrap page-head">
+    <p class="eyebrow">Saved</p>
+    <h1 class="page-title">我的收藏</h1>
+    <p class="page-lede">
+      收藏保存在当前浏览器的 <code>localStorage</code> 中，不会上传。换设备或清理浏览器数据后会消失。
+    </p>
+  </section>
+
+  <section class="wrap section">
+    <p class="mono" style="color:var(--muted)" aria-live="polite">
+      <span id="saved-count">0</span> 个收藏
+    </p>
+
+    <ul class="saved-list" id="saved-list">
+      {units.map((unit) => (
+        <li class="saved-item" data-unit={unit.data.slug} hidden>
+          <a href={withBase(`/units/${unit.data.slug}/`)}>
+            <span class="mono">{String(unit.data.order).padStart(2, "0")}</span>
+            <span>{unit.data.title}</span>
+            <span class="saved-item__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p id="saved-empty" class="page-lede">还没有收藏。打开任意单元，点“收藏本单元”即可。</p>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const key = "sc-progress-v1";
+      let state = {};
+      try {
+        state = JSON.parse(localStorage.getItem(key) || "{}");
+      } catch {}
+      const bookmarks = Array.isArray(state.bookmarks) ? state.bookmarks : [];
+      const items = Array.from(document.querySelectorAll(".saved-item"));
+      let count = 0;
+      items.forEach((item) => {
+        const show = bookmarks.includes(item.dataset.unit || "");
+        item.hidden = !show;
+        if (show) count += 1;
+      });
+      const countEl = document.getElementById("saved-count");
+      const empty = document.getElementById("saved-empty");
+      if (countEl) countEl.textContent = String(count);
+      if (empty) empty.hidden = count > 0;
+    })();
+  </script>
+</BaseLayout>

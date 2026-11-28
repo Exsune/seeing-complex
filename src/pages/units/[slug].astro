@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from "astro:content";
+import UnitLayout from "../../layouts/UnitLayout.astro";
+
+export async function getStaticPaths() {
+  const units = await getCollection("units", ({ data }) => data.status === "published");
+  return units.map((unit) => ({
+    params: { slug: unit.data.slug },
+    props: { unit },
+  }));
+}
+
+const { unit } = Astro.props;
+const { Content, headings } = await render(unit);
+---
+
+<UnitLayout unit={unit} headings={headings}>
+  <Content />
+</UnitLayout>

@@ -1,0 +1,171 @@
+export type GlossaryEntry = {
+  id: string;
+  zh: string;
+  en: string;
+  definition: string;
+  unit?: string;
+};
+
+export const glossary: GlossaryEntry[] = [
+  {
+    id: "complex-number",
+    zh: "复数",
+    en: "complex number",
+    definition: "形如 x+iy 的数，其中 x,y 为实数，i²=-1。x 为实部，y 为虚部。",
+    unit: "01",
+  },
+  {
+    id: "conjugate",
+    zh: "共轭",
+    en: "complex conjugate",
+    definition: "z=x+iy 的共轭为 z̄=x−iy；满足 z z̄=|z|²。",
+    unit: "01",
+  },
+  {
+    id: "modulus",
+    zh: "模",
+    en: "modulus",
+    definition: "|z|=√(x²+y²)，表示复平面上点到原点的距离。",
+    unit: "01",
+  },
+  {
+    id: "argument",
+    zh: "辐角",
+    en: "argument",
+    definition: "z 从正实轴逆时针转过的角，记作 arg z；不唯一，相差 2π 的整数倍。",
+    unit: "01",
+  },
+  {
+    id: "principal-argument",
+    zh: "主值辐角",
+    en: "principal argument",
+    definition: "通常取在 (−π,π] 内的辐角，记作 Arg z；用于定义主值对数等。",
+    unit: "01",
+  },
+  {
+    id: "analytic",
+    zh: "解析函数",
+    en: "analytic function",
+    definition: "在区域内每一点的一个邻域内复可导的函数。全纯函数是同义词。",
+    unit: "03",
+  },
+  {
+    id: "holomorphic",
+    zh: "全纯函数",
+    en: "holomorphic function",
+    definition: "与解析函数同义；强调在每一点复可导。",
+    unit: "03",
+  },
+  {
+    id: "harmonic",
+    zh: "调和函数",
+    en: "harmonic function",
+    definition: "满足 Laplace 方程 Δu=0 的实值函数；解析函数的实部和虚部都是调和函数。",
+    unit: "03",
+  },
+  {
+    id: "harmonic-conjugate",
+    zh: "共轭调和函数",
+    en: "harmonic conjugate",
+    definition: "若 u,v 满足 Cauchy–Riemann 方程，则 v 称为 u 的共轭调和函数；此时 u+iv 解析。",
+    unit: "03",
+  },
+  {
+    id: "contour",
+    zh: "围道",
+    en: "contour",
+    definition: "分段光滑的曲线；复积分通常沿围道进行。闭围道用于 Cauchy 定理与留数定理。",
+    unit: "05",
+  },
+  {
+    id: "residue",
+    zh: "留数",
+    en: "residue",
+    definition: "解析函数在孤立奇点处 Laurent 展开中 (z−a)⁻¹ 的系数，记作 Res(f,a)。",
+    unit: "07",
+  },
+  {
+    id: "branch-cut",
+    zh: "分支切割",
+    en: "branch cut",
+    definition: "为使多值函数成为单值解析分支而在平面上作的一条割线；割线位置是约定。",
+    unit: "04",
+  },
+  {
+    id: "riemann-surface",
+    zh: "黎曼面",
+    en: "Riemann surface",
+    definition: "把多值函数的各分支“铺”成一张曲面，使函数在其上单值。",
+    unit: "04",
+  },
+  {
+    id: "singularity",
+    zh: "奇点",
+    en: "singularity",
+    definition: "函数在该点附近不解析的点；孤立奇点分为可去奇点、极点和本性奇点。",
+    unit: "06",
+  },
+  {
+    id: "pole",
+    zh: "极点",
+    en: "pole",
+    definition: "Laurent 展开的主部只有有限项且最低次为负的孤立奇点。",
+    unit: "06",
+  },
+  {
+    id: "essential-singularity",
+    zh: "本性奇点",
+    en: "essential singularity",
+    definition: "Laurent 展开的主部有无穷多项的孤立奇点；其附近函数行为极其复杂。",
+    unit: "06",
+  },
+  {
+    id: "removable-singularity",
+    zh: "可去奇点",
+    en: "removable singularity",
+    definition: "Laurent 展开没有负幂项的孤立奇点；适当补充定义后函数在该点解析。",
+    unit: "06",
+  },
+  {
+    id: "conformal",
+    zh: "共形映射",
+    en: "conformal mapping",
+    definition: "保持角度大小和方向的映射；解析且导数不为零的映射是共形的。",
+    unit: "08",
+  },
+  {
+    id: "mobius",
+    zh: "莫比乌斯变换",
+    en: "Möbius transformation",
+    definition: "形如 (az+b)/(cz+d) 的分式线性变换，其中 ad−bc≠0；把广义圆映为广义圆。",
+    unit: "08",
+  },
+  {
+    id: "stereographic",
+    zh: "球极投影",
+    en: "stereographic projection",
+    definition: "从 Riemann 球北极向复平面作投影，把球面（除北极外）一一映到平面；北极对应无穷远点。",
+    unit: "01",
+  },
+  {
+    id: "taylor",
+    zh: "泰勒级数",
+    en: "Taylor series",
+    definition: "解析函数在圆盘内的幂级数展开；系数由各阶导数给出。",
+    unit: "06",
+  },
+  {
+    id: "laurent",
+    zh: "洛朗级数",
+    en: "Laurent series",
+    definition: "解析函数在圆环域内的双边幂级数展开；负幂部分称为主部。",
+    unit: "06",
+  },
+  {
+    id: "argument-principle",
+    zh: "辐角原理",
+    en: "argument principle",
+    definition: "闭围道上 f 的辐角变化除以 2π，等于围道内零点数减极点数（计重数）。",
+    unit: "07",
+  },
+];

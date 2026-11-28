@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { references } from "../data/references";
+---
+
+<BaseLayout
+  title="参考资料与许可"
+  description="看见复变的参考教材、公开课程、设计系统与许可说明。"
+  active="references"
+>
+  <section class="wrap page-head">
+    <p class="eyebrow">References & licenses</p>
+    <h1 class="page-title">参考资料与许可</h1>
+    <p class="page-lede">
+      本站正文、原创插图与原创交互采用 CC BY-SA 4.0；代码采用 MIT。
+      下列资源用于结构、定义、定理条件与视觉设计的核对。受限制的资源只链接或引用，不直接搬运。
+    </p>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Sources</p>
+        <h2 class="section-title">主要参考</h2>
+      </div>
+      <p class="section-note">
+        教材用于核对“讲得对不对”，不用于替代原创表达。若你发现署名或许可遗漏，请在仓库 issue 中指出。
+      </p>
+    </div>
+
+    <div class="reference-list">
+      {references.map((ref) => (
+        <article class="reference">
+          <h2>{ref.title}</h2>
+          <p class="meta">
+            {ref.authors}{ref.version ? ` · ${ref.version}` : ""} · {ref.license}
+          </p>
+          <p>{ref.use}</p>
+          <p class="meta">
+            <a href={ref.url} target="_blank" rel="noreferrer">{ref.url}</a>
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">License</p>
+        <h2 class="section-title">本站怎么授权</h2>
+      </div>
+    </div>
+    <div class="prose">
+      <p>
+        <strong>代码：</strong>MIT。你可以复制、修改、分发，保留版权与许可声明即可。
+      </p>
+      <p>
+        <strong>正文、原创插图、原创交互：</strong>CC BY-SA 4.0。你可以转载、改编，但必须署名、链接许可，并以相同方式共享。
+      </p>
+      <p>
+        <strong>第三方资源：</strong>按各自许可处理。MIT OCW、Ponce Campuzano 等 NC-SA 资源只作为参考，不直接混入本站内容。
+      </p>
+      <p>
+        字体 Jost、Archivo、Space Grotesk 使用 SIL OFL 1.1；KaTeX、Three.js、React Three Fiber 使用 MIT。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

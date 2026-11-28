@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  kind?: "core" | "lemma" | "corollary";
+}
+
+const { title, kind = "core" } = Astro.props;
+---
+
+<aside class="theorem" data-kind={kind}>
+  <p class="box-label">
+    <strong>{title}</strong>
+    <em>{kind === "core" ? "定理" : kind === "lemma" ? "引理" : "推论"}</em>
+  </p>
+  <slot />
+</aside>

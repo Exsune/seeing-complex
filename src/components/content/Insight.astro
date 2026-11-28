@@ -1,0 +1,17 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = "深入一步" } = Astro.props;
+---
+
+<details class="insight">
+  <summary class="box-label">
+    <strong>{title}</strong>
+    <em>可选读</em>
+  </summary>
+  <div class="insight__body">
+    <slot />
+  </div>
+</details>

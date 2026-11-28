@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/paths";
+---
+
+<BaseLayout title="关于" description="看见复变：项目定位、设计、技术栈与隐私说明。" active="">
+  <section class="wrap page-head">
+    <p class="eyebrow">About</p>
+    <h1 class="page-title">把复变函数看见。</h1>
+    <p class="page-lede">
+      看见复变是一本面向理工科本科生的视觉化复变函数教材。它把正文、例题、必要证明和可操作的数学实验放在同一条阅读路径里。
+    </p>
+  </section>
+
+  <section class="wrap section">
+    <div class="prose">
+      <h2>给谁读</h2>
+      <p>
+        主读者是已学完一元微积分与线性代数的理工科本科生，包括准备考研、自学和需要补课的人。
+        数学专业读者也可以读，但本书不要求实分析基础；核心定理给出条件与结论，证明放在可展开的块里。
+      </p>
+
+      <h2>不是什么</h2>
+      <ul>
+        <li>不是题库：没有练习题、没有评分、没有提交入口。</li>
+        <li>不是动画画廊：每个实验都要回答一个数学问题。</li>
+        <li>不是把纸质教材扫描上网：正文为原创中文表达，参考教材用于核对。</li>
+        <li>不是账号系统：没有登录、没有云端同步、没有个人信息收集。</li>
+      </ul>
+
+      <h2>设计</h2>
+      <p>
+        Bauhaus 工坊：纸、墨、朱砂；硬边、细线、非对称网格。3D 场景是“数学仪器”：正交相机、哑光几何、硬阴影。
+        数学数据使用连续相位色环，避免把连续信息压成三原色。
+      </p>
+
+      <h2>技术</h2>
+      <p>
+        Astro + React islands + TypeScript + MDX + KaTeX + Three.js/R3F + Canvas 2D。
+        静态部署在 GitHub Pages，手机、平板和桌面共用同一套内容。
+      </p>
+
+      <h2>隐私</h2>
+      <p>
+        阅读进度、书签和主题偏好只保存在浏览器的 <code>localStorage</code> 中，不会上传到服务器。
+        本站不接入第三方统计；如果未来加入，会先在这里说明。
+      </p>
+
+      <h2>状态</h2>
+      <p>
+        首版正在建设中：第 1 单元与两个实验已可用，第 2–6 单元在编写中。
+        计划、章节地图和交互规格保存在仓库的 <code>Proposal/</code> 目录。
+      </p>
+
+      <p>
+        <a class="btn" href={withBase("/units/guide/")}>从导览开始</a>
+        <a class="btn btn--ghost" href={withBase("/references/")}>参考资料</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

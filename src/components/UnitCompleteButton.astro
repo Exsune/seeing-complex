@@ -1,0 +1,57 @@
+---
+interface Props {
+  unitSlug: string;
+}
+
+const { unitSlug } = Astro.props;
+---
+
+<button class="complete-btn" type="button" data-unit={unitSlug} aria-pressed="false">
+  标记本单元已读完
+</button>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll(".complete-btn");
+    const key = "sc-progress-v1";
+
+    const read = () => {
+      try {
+        return JSON.parse(localStorage.getItem(key) || "{}");
+      } catch {
+        return {};
+      }
+    };
+
+    const write = (state) => {
+      try {
+        localStorage.setItem(key, JSON.stringify(state));
+      } catch {}
+    };
+
+    buttons.forEach((button) => {
+      const unit = button.dataset.unit || "";
+      const sync = () => {
+        const state = read();
+        const done = Boolean(state.units?.[unit]?.completed);
+        button.setAttribute("aria-pressed", String(done));
+        button.textContent = done ? "已读完 ✓ 点击取消" : "标记本单元已读完";
+      };
+
+      button.addEventListener("click", () => {
+        const state = read();
+        state.units = state.units || {};
+        const current = Boolean(state.units[unit]?.completed);
+        state.units[unit] = {
+          ...(state.units[unit] || {}),
+          completed: !current,
+          updatedAt: new Date().toISOString(),
+        };
+        write(state);
+        sync();
+      });
+
+      sync();
+    });
+  })();
+</script>

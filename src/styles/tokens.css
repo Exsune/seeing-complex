@@ -1,0 +1,50 @@
+:root {
+  color-scheme: light;
+
+  --paper: #f2ede1;
+  --paper-2: #f7f3ea;
+  --ink: #191816;
+  --ink-2: #3a3732;
+  --muted: #6f6c65;
+  --accent: #d3341b;
+  --accent-ink: #ffffff;
+  --blue: #1d4fa3;
+  --yellow: #f4b700;
+  --line: color-mix(in srgb, var(--ink) 20%, var(--paper));
+  --line-strong: var(--ink);
+  --wash: color-mix(in srgb, var(--yellow) 10%, var(--paper));
+
+  --font-display: "Jost Variable", "Jost", "Futura", "Avenir Next", "Noto Sans SC", sans-serif;
+  --font-text: "Archivo Variable", "Archivo", "Helvetica Neue", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-data: "Space Grotesk Variable", "Space Grotesk", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --u: clamp(0.5rem, 0.42rem + 0.35vw, 0.75rem);
+  --max-page: 1440px;
+  --max-read: 68ch;
+  --header-h: 72px;
+  --radius: 0;
+
+  --shadow-hard: 6px 6px 0 var(--ink);
+  --shadow-hard-sm: 3px 3px 0 var(--ink);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 240ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #14130f;
+  --paper-2: #1c1a15;
+  --ink: #efe9da;
+  --ink-2: #d8d1c1;
+  --muted: #a49d8e;
+  --accent: #f0533a;
+  --accent-ink: #14130f;
+  --blue: #6d97f2;
+  --yellow: #f7c52e;
+  --line: color-mix(in srgb, var(--ink) 22%, var(--paper));
+  --line-strong: var(--ink);
+  --wash: color-mix(in srgb, var(--yellow) 8%, var(--paper));
+  --shadow-hard: 6px 6px 0 color-mix(in srgb, var(--ink) 70%, var(--paper));
+  --shadow-hard-sm: 3px 3px 0 color-mix(in srgb, var(--ink) 70%, var(--paper));
+}

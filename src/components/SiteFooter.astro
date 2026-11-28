@@ -1,0 +1,21 @@
+---
+import { withBase } from "../lib/paths";
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p><strong>看见复变 / Seeing Complex</strong> · 把复变函数看见。</p>
+      <p>代码 MIT；正文与原创插图 CC BY-SA 4.0。参考资源见 <a href={withBase("/references/")}>参考资料</a>。</p>
+      <p>© {year} Exsune · Built with Astro, KaTeX, Three.js.</p>
+    </div>
+    <div class="site-footer__links">
+      <a href={withBase("/units/guide/")}>开始阅读</a>
+      <a href={withBase("/saved/")}>我的收藏</a>
+      <a href={withBase("/glossary/")}>术语表</a>
+      <a href={withBase("/references/")}>许可与参考</a>
+      <a href={withBase("/about/")}>关于</a>
+    </div>
+  </div>
+</footer>

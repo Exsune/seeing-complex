@@ -1,0 +1,63 @@
+---
+import { getCollection } from "astro:content";
+import { withBase } from "../lib/paths";
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  unit: {
+    data: {
+      title: string;
+      order: number;
+      slug: string;
+    };
+  };
+  headings: Heading[];
+}
+
+const { unit, headings } = Astro.props;
+const units = (await getCollection("units"))
+  .filter((entry) => entry.data.status === "published")
+  .sort((a, b) => a.data.order - b.data.order);
+
+const visibleHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+<aside class="unit-sidebar" aria-label="单元目录">
+  <p class="sidebar-kicker">单元</p>
+  <h2 class="sidebar-title">{unit.data.title}</h2>
+
+  <nav aria-label="全部单元">
+    <ul class="toc">
+      {units.map((entry) => (
+        <li>
+          <a
+            href={withBase(`/units/${entry.data.slug}/`)}
+            aria-current={entry.data.slug === unit.data.slug ? "page" : undefined}
+          >
+            {String(entry.data.order).padStart(2, "0")} · {entry.data.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  {visibleHeadings.length > 0 && (
+    <>
+      <p class="sidebar-kicker" style="margin-top:1.5rem">本页</p>
+      <nav aria-label="本页目录">
+        <ul class="toc">
+          {visibleHeadings.map((heading) => (
+            <li class={heading.depth === 3 ? "depth-3" : undefined}>
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </>
+  )}
+</aside>

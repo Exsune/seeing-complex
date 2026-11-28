@@ -1,0 +1,40 @@
+---
+import type { RoadmapUnit } from "../data/roadmap";
+import { withBase } from "../lib/paths";
+
+interface Props {
+  unit: RoadmapUnit;
+}
+
+const { unit } = Astro.props;
+const isPublished = unit.status === "published" && Boolean(unit.slug);
+const statusLabel: Record<string, string> = {
+  published: "可阅读",
+  writing: "编写中",
+  planned: "计划中",
+};
+---
+
+{isPublished ? (
+  <a class="unit-card" href={withBase(`/units/${unit.slug}/`)}>
+    <div class="unit-card__top">
+      <span class="unit-card__number">{unit.order}</span>
+      <span class="unit-card__status">{statusLabel[unit.status]}</span>
+    </div>
+    <h3 class="unit-card__title">{unit.title}</h3>
+    <p class="unit-card__subtitle">{unit.subtitle}</p>
+    <p class="unit-card__blurb">{unit.blurb}</p>
+    <span class="unit-card__arrow" aria-hidden="true">阅读 →</span>
+  </a>
+) : (
+  <div class="unit-card is-planned">
+    <div class="unit-card__top">
+      <span class="unit-card__number">{unit.order}</span>
+      <span class="unit-card__status">{statusLabel[unit.status]}</span>
+    </div>
+    <h3 class="unit-card__title">{unit.title}</h3>
+    <p class="unit-card__subtitle">{unit.subtitle}</p>
+    <p class="unit-card__blurb">{unit.blurb}</p>
+    <span class="unit-card__arrow" aria-hidden="true">稍后</span>
+  </div>
+)}

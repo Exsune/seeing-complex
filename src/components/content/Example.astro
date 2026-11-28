@@ -1,0 +1,16 @@
+---
+interface Props {
+  title?: string;
+  level?: string;
+}
+
+const { title = "例题", level = "基础" } = Astro.props;
+---
+
+<aside class="example">
+  <p class="box-label">
+    <strong>{title}</strong>
+    <em>{level}</em>
+  </p>
+  <slot />
+</aside>

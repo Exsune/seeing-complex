@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { glossary } from "../data/glossary";
+---
+
+<BaseLayout
+  title="术语表"
+  description="看见复变的中英术语对照：复数、解析函数、围道、留数、黎曼面等。"
+  active="glossary"
+>
+  <section class="wrap page-head">
+    <p class="eyebrow">Glossary</p>
+    <h1 class="page-title">术语表</h1>
+    <p class="page-lede">
+      中文正文 + 英文术语。第一次遇到某个词时，可以回到这里查它的严格含义和所在单元。
+      搜索支持中文、英文和拼音首字母以外的文本匹配。
+    </p>
+  </section>
+
+  <section class="wrap section">
+    <div class="glossary-controls">
+      <label class="visually-hidden" for="glossary-search">搜索术语</label>
+      <input id="glossary-search" type="search" placeholder="搜索：留数 / residue / 黎曼面 …" autocomplete="off" />
+      <p class="mono" style="margin:0;align-self:center;color:var(--muted)" aria-live="polite">
+        <span id="glossary-count">{glossary.length}</span> 条
+      </p>
+    </div>
+
+    <div class="glossary-list" id="glossary-list">
+      {glossary.map((entry) => (
+        <article
+          class="glossary-item"
+          data-search={`${entry.zh} ${entry.en} ${entry.definition} ${entry.unit ?? ""}`.toLowerCase()}
+        >
+          <div>
+            <h2>{entry.zh}</h2>
+            <span class="en">{entry.en}</span>
+            {entry.unit && <span class="en">单元 {entry.unit}</span>}
+          </div>
+          <p>{entry.definition}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const input = document.getElementById("glossary-search");
+      const list = document.getElementById("glossary-list");
+      const count = document.getElementById("glossary-count");
+      if (!input || !list || !count) return;
+
+      const items = Array.from(list.querySelectorAll(".glossary-item"));
+      const update = () => {
+        const query = input.value.trim().toLowerCase();
+        let visible = 0;
+        items.forEach((item) => {
+          const haystack = item.getAttribute("data-search") || "";
+          const show = !query || haystack.includes(query);
+          item.hidden = !show;
+          if (show) visible += 1;
+        });
+        count.textContent = String(visible);
+      };
+
+      input.addEventListener("input", update);
+      update();
+    })();
+  </script>
+</BaseLayout>
